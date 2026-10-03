@@ -30,16 +30,46 @@ MonoBehaviour:
       _timeoutSeconds: 0
       _onStartedActions:
       - name: SpawnObjectAtCastOrigin
-        _type: 2
-        _runtimeObjectKey: preview
+        _type: 8
         _objectPrefab: {fileID: 3999545585568816686, guid: c96f2b5598c7a3a4183c05daf1852742,
           type: 3}
+        _runtimeKey: Preview
+        _message: 
+        _audioClip: {fileID: 0}
+        _volume: 0
+        _loopAudio: 0
+        _loopAudioParentKey: 
+        _objectSpawnLocation: 0
+        _objectSpawnOffset: 4
+        _offsetAmount: 0.5
+        _groundedSpawn: 0
+        _groundLayers:
+          serializedVersion: 2
+          m_Bits: 0
         _childOfSpawnpoint: 1
         _spawnSize: 0.06
         _spawnLayer: 0
+        _shootDirection: 0
+        _projectileSpeed: 0
+        _projectileLifetime: 0
+        _targetedProjectile: 0
+        _targetSettings:
+          EntityFilter: 0
+          Method: 0
+          Source: 0
+          Direction: 0
+          Selection: 0
+          IgnoredLayers:
+            serializedVersion: 2
+            m_Bits: 0
+          CastDistance: 0
+          CastSize: 0
+        _projectileModifiers: []
+        _projectileCallbacks: []
+        _projectileCount: 0
+        _burstSpread: 0
         _tweenSettings:
           TweenKey: 
-          TargetObjectKey: 
           Value: 0
           Action: 0
           SeperateAxis: 0
@@ -48,6 +78,26 @@ MonoBehaviour:
           Duration: 0
           Loop: 0
           LoopType: 0
+      - name: TweenObject
+        _type: 6
+        _objectPrefab: {fileID: 3999545585568816686, guid: c96f2b5598c7a3a4183c05daf1852742,
+          type: 3}
+        _runtimeKey: Preview
+        _message: 
+        _audioClip: {fileID: 0}
+        _volume: 0
+        _loopAudio: 0
+        _loopAudioParentKey: 
+        _objectSpawnLocation: 0
+        _objectSpawnOffset: 0
+        _offsetAmount: 0
+        _groundedSpawn: 0
+        _groundLayers:
+          serializedVersion: 2
+          m_Bits: 0
+        _childOfSpawnpoint: 1
+        _spawnSize: 1
+        _spawnLayer: 0
         _shootDirection: 0
         _projectileSpeed: 0
         _projectileLifetime: 0
@@ -67,23 +117,8 @@ MonoBehaviour:
         _projectileCallbacks: []
         _projectileCount: 0
         _burstSpread: 0
-        _audioClip: {fileID: 0}
-        _volume: 0
-        _loopAudio: 0
-        _audioRuntimeKey: 
-        _loopAudioParentKey: 
-        _message: 
-      - name: TweenObject
-        _type: 7
-        _runtimeObjectKey: preview
-        _objectPrefab: {fileID: 3999545585568816686, guid: c96f2b5598c7a3a4183c05daf1852742,
-          type: 3}
-        _childOfSpawnpoint: 1
-        _spawnSize: 1
-        _spawnLayer: 0
         _tweenSettings:
           TweenKey: scalePreview
-          TargetObjectKey: preview
           Value: 0
           Action: 3
           SeperateAxis: 0
@@ -92,31 +127,6 @@ MonoBehaviour:
           Duration: 3
           Loop: 0
           LoopType: 0
-        _shootDirection: 0
-        _projectileSpeed: 0
-        _projectileLifetime: 0
-        _targetedProjectile: 0
-        _targetSettings:
-          EntityFilter: 0
-          Method: 0
-          Source: 0
-          Direction: 0
-          Selection: 0
-          IgnoredLayers:
-            serializedVersion: 2
-            m_Bits: 0
-          CastDistance: 0
-          CastSize: 0
-        _projectileModifiers: []
-        _projectileCallbacks: []
-        _projectileCount: 0
-        _burstSpread: 0
-        _audioClip: {fileID: 0}
-        _volume: 0
-        _loopAudio: 0
-        _audioRuntimeKey: 
-        _loopAudioParentKey: 
-        _message: 
       _onCompletionActions: []
       _finalStep: 0
       _nextSteps:
@@ -135,24 +145,25 @@ MonoBehaviour:
         _timeoutSeconds: 0
         _onStartedActions:
         - name: SpawnObjectAtCastOrigin
-          _type: 2
-          _runtimeObjectKey: flash
+          _type: 8
           _objectPrefab: {fileID: 7848842863859681960, guid: efd7dcac1f9cc4c45b208ad61b073cdb,
             type: 3}
+          _runtimeKey: muzzleFlash
+          _message: 
+          _audioClip: {fileID: 0}
+          _volume: 0
+          _loopAudio: 0
+          _loopAudioParentKey: 
+          _objectSpawnLocation: 0
+          _objectSpawnOffset: 0
+          _offsetAmount: 0
+          _groundedSpawn: 0
+          _groundLayers:
+            serializedVersion: 2
+            m_Bits: 0
           _childOfSpawnpoint: 0
           _spawnSize: 0.2
           _spawnLayer: 0
-          _tweenSettings:
-            TweenKey: 
-            TargetObjectKey: 
-            Value: 0
-            Action: 0
-            SeperateAxis: 0
-            ChangeValue: 0
-            ChangeVector: {x: 0, y: 0, z: 0}
-            Duration: 0
-            Loop: 0
-            LoopType: 0
           _shootDirection: 0
           _projectileSpeed: 0
           _projectileLifetime: 0
@@ -172,24 +183,8 @@ MonoBehaviour:
           _projectileCallbacks: []
           _projectileCount: 0
           _burstSpread: 0
-          _audioClip: {fileID: 0}
-          _volume: 0
-          _loopAudio: 0
-          _audioRuntimeKey: 
-          _loopAudioParentKey: 
-          _message: 
-        _onCompletionActions:
-        - name: LaunchProjectileBurst
-          _type: 8
-          _runtimeObjectKey: projectile
-          _objectPrefab: {fileID: 1120250531953485468, guid: d73e5f2649dfd2940a7c14dd08edd912,
-            type: 3}
-          _childOfSpawnpoint: 0
-          _spawnSize: 1
-          _spawnLayer: 8
           _tweenSettings:
             TweenKey: 
-            TargetObjectKey: 
             Value: 0
             Action: 0
             SeperateAxis: 0
@@ -198,6 +193,27 @@ MonoBehaviour:
             Duration: 0
             Loop: 0
             LoopType: 0
+        _onCompletionActions:
+        - name: LaunchProjectileBurst
+          _type: 7
+          _objectPrefab: {fileID: 1120250531953485468, guid: d73e5f2649dfd2940a7c14dd08edd912,
+            type: 3}
+          _runtimeKey: Preview
+          _message: 
+          _audioClip: {fileID: 0}
+          _volume: 0
+          _loopAudio: 0
+          _loopAudioParentKey: 
+          _objectSpawnLocation: 0
+          _objectSpawnOffset: 0
+          _offsetAmount: 0
+          _groundedSpawn: 0
+          _groundLayers:
+            serializedVersion: 2
+            m_Bits: 0
+          _childOfSpawnpoint: 0
+          _spawnSize: 1
+          _spawnLayer: 8
           _shootDirection: 7
           _projectileSpeed: 10
           _projectileLifetime: 3
@@ -222,22 +238,8 @@ MonoBehaviour:
           - rid: 2330997922766520397
           _projectileCount: 1
           _burstSpread: 0
-          _audioClip: {fileID: 0}
-          _volume: 0
-          _loopAudio: 0
-          _audioRuntimeKey: 
-          _loopAudioParentKey: 
-          _message: 
-        - name: DestroyObjects
-          _type: 3
-          _runtimeObjectKey: preview
-          _objectPrefab: {fileID: 0}
-          _childOfSpawnpoint: 0
-          _spawnSize: 0
-          _spawnLayer: 0
           _tweenSettings:
             TweenKey: 
-            TargetObjectKey: 
             Value: 0
             Action: 0
             SeperateAxis: 0
@@ -246,6 +248,25 @@ MonoBehaviour:
             Duration: 0
             Loop: 0
             LoopType: 0
+        - name: DestroyObjects
+          _type: 2
+          _objectPrefab: {fileID: 0}
+          _runtimeKey: Preview
+          _message: 
+          _audioClip: {fileID: 0}
+          _volume: 0
+          _loopAudio: 0
+          _loopAudioParentKey: 
+          _objectSpawnLocation: 0
+          _objectSpawnOffset: 0
+          _offsetAmount: 0
+          _groundedSpawn: 0
+          _groundLayers:
+            serializedVersion: 2
+            m_Bits: 0
+          _childOfSpawnpoint: 0
+          _spawnSize: 0
+          _spawnLayer: 0
           _shootDirection: 7
           _projectileSpeed: 10
           _projectileLifetime: 3
@@ -268,12 +289,16 @@ MonoBehaviour:
           - rid: 2330997922766520387
           _projectileCount: 0
           _burstSpread: 0
-          _audioClip: {fileID: 0}
-          _volume: 0
-          _loopAudio: 0
-          _audioRuntimeKey: 
-          _loopAudioParentKey: 
-          _message: 
+          _tweenSettings:
+            TweenKey: 
+            Value: 0
+            Action: 0
+            SeperateAxis: 0
+            ChangeValue: 0
+            ChangeVector: {x: 0, y: 0, z: 0}
+            Duration: 0
+            Loop: 0
+            LoopType: 0
         _finalStep: 1
         _nextSteps: []
       - _name: Wand reach charge stage 1
@@ -291,23 +316,24 @@ MonoBehaviour:
         _timeoutSeconds: 0
         _onStartedActions:
         - name: TweenObject
-          _type: 7
-          _runtimeObjectKey: 
+          _type: 6
           _objectPrefab: {fileID: 0}
+          _runtimeKey: Preview
+          _message: 
+          _audioClip: {fileID: 0}
+          _volume: 0
+          _loopAudio: 0
+          _loopAudioParentKey: 
+          _objectSpawnLocation: 0
+          _objectSpawnOffset: 0
+          _offsetAmount: 0
+          _groundedSpawn: 0
+          _groundLayers:
+            serializedVersion: 2
+            m_Bits: 0
           _childOfSpawnpoint: 0
           _spawnSize: 0
           _spawnLayer: 0
-          _tweenSettings:
-            TweenKey: punchPreview
-            TargetObjectKey: preview
-            Value: 0
-            Action: 4
-            SeperateAxis: 0
-            ChangeValue: 0.1
-            ChangeVector: {x: 0, y: 0, z: 0}
-            Duration: 1
-            Loop: 0
-            LoopType: 0
           _shootDirection: 0
           _projectileSpeed: 0
           _projectileLifetime: 0
@@ -327,12 +353,16 @@ MonoBehaviour:
           _projectileCallbacks: []
           _projectileCount: 0
           _burstSpread: 0
-          _audioClip: {fileID: 0}
-          _volume: 0
-          _loopAudio: 0
-          _audioRuntimeKey: 
-          _loopAudioParentKey: 
-          _message: 
+          _tweenSettings:
+            TweenKey: punchPreview
+            Value: 0
+            Action: 4
+            SeperateAxis: 0
+            ChangeValue: 0.1
+            ChangeVector: {x: 0, y: 0, z: 0}
+            Duration: 1
+            Loop: 0
+            LoopType: 0
         _onCompletionActions: []
         _finalStep: 0
         _nextSteps:
@@ -351,24 +381,25 @@ MonoBehaviour:
           _timeoutSeconds: 0
           _onStartedActions:
           - name: SpawnObjectAtCastOrigin
-            _type: 2
-            _runtimeObjectKey: 
+            _type: 8
             _objectPrefab: {fileID: 7848842863859681960, guid: efd7dcac1f9cc4c45b208ad61b073cdb,
               type: 3}
+            _runtimeKey: muzzleFlash
+            _message: 
+            _audioClip: {fileID: 0}
+            _volume: 0
+            _loopAudio: 0
+            _loopAudioParentKey: 
+            _objectSpawnLocation: 0
+            _objectSpawnOffset: 0
+            _offsetAmount: 0
+            _groundedSpawn: 0
+            _groundLayers:
+              serializedVersion: 2
+              m_Bits: 0
             _childOfSpawnpoint: 0
             _spawnSize: 0.3
             _spawnLayer: 0
-            _tweenSettings:
-              TweenKey: 
-              TargetObjectKey: 
-              Value: 0
-              Action: 0
-              SeperateAxis: 0
-              ChangeValue: 0
-              ChangeVector: {x: 0, y: 0, z: 0}
-              Duration: 0
-              Loop: 0
-              LoopType: 0
             _shootDirection: 0
             _projectileSpeed: 0
             _projectileLifetime: 0
@@ -388,24 +419,8 @@ MonoBehaviour:
             _projectileCallbacks: []
             _projectileCount: 0
             _burstSpread: 0
-            _audioClip: {fileID: 0}
-            _volume: 0
-            _loopAudio: 0
-            _audioRuntimeKey: 
-            _loopAudioParentKey: 
-            _message: 
-          _onCompletionActions:
-          - name: LaunchProjectileBurst
-            _type: 8
-            _runtimeObjectKey: projectile
-            _objectPrefab: {fileID: 1120250531953485468, guid: d73e5f2649dfd2940a7c14dd08edd912,
-              type: 3}
-            _childOfSpawnpoint: 0
-            _spawnSize: 1.5
-            _spawnLayer: 8
             _tweenSettings:
               TweenKey: 
-              TargetObjectKey: 
               Value: 0
               Action: 0
               SeperateAxis: 0
@@ -414,6 +429,27 @@ MonoBehaviour:
               Duration: 0
               Loop: 0
               LoopType: 0
+          _onCompletionActions:
+          - name: LaunchProjectileBurst
+            _type: 7
+            _objectPrefab: {fileID: 1120250531953485468, guid: d73e5f2649dfd2940a7c14dd08edd912,
+              type: 3}
+            _runtimeKey: Preview
+            _message: 
+            _audioClip: {fileID: 0}
+            _volume: 0
+            _loopAudio: 0
+            _loopAudioParentKey: 
+            _objectSpawnLocation: 0
+            _objectSpawnOffset: 0
+            _offsetAmount: 0
+            _groundedSpawn: 0
+            _groundLayers:
+              serializedVersion: 2
+              m_Bits: 0
+            _childOfSpawnpoint: 0
+            _spawnSize: 1.5
+            _spawnLayer: 8
             _shootDirection: 7
             _projectileSpeed: 10
             _projectileLifetime: 3
@@ -438,22 +474,8 @@ MonoBehaviour:
             - rid: 2330997922766520398
             _projectileCount: 3
             _burstSpread: 0.2
-            _audioClip: {fileID: 0}
-            _volume: 0
-            _loopAudio: 0
-            _audioRuntimeKey: 
-            _loopAudioParentKey: 
-            _message: 
-          - name: DestroyObjects
-            _type: 3
-            _runtimeObjectKey: preview
-            _objectPrefab: {fileID: 0}
-            _childOfSpawnpoint: 0
-            _spawnSize: 0
-            _spawnLayer: 0
             _tweenSettings:
               TweenKey: 
-              TargetObjectKey: 
               Value: 0
               Action: 0
               SeperateAxis: 0
@@ -462,6 +484,25 @@ MonoBehaviour:
               Duration: 0
               Loop: 0
               LoopType: 0
+          - name: DestroyObjects
+            _type: 2
+            _objectPrefab: {fileID: 0}
+            _runtimeKey: Preview
+            _message: 
+            _audioClip: {fileID: 0}
+            _volume: 0
+            _loopAudio: 0
+            _loopAudioParentKey: 
+            _objectSpawnLocation: 0
+            _objectSpawnOffset: 0
+            _offsetAmount: 0
+            _groundedSpawn: 0
+            _groundLayers:
+              serializedVersion: 2
+              m_Bits: 0
+            _childOfSpawnpoint: 0
+            _spawnSize: 0
+            _spawnLayer: 0
             _shootDirection: 7
             _projectileSpeed: 10
             _projectileLifetime: 3
@@ -484,12 +525,16 @@ MonoBehaviour:
             - rid: 2330997922766520390
             _projectileCount: 0
             _burstSpread: 0
-            _audioClip: {fileID: 0}
-            _volume: 0
-            _loopAudio: 0
-            _audioRuntimeKey: 
-            _loopAudioParentKey: 
-            _message: 
+            _tweenSettings:
+              TweenKey: 
+              Value: 0
+              Action: 0
+              SeperateAxis: 0
+              ChangeValue: 0
+              ChangeVector: {x: 0, y: 0, z: 0}
+              Duration: 0
+              Loop: 0
+              LoopType: 0
           _finalStep: 1
           _nextSteps: []
   references:

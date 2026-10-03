@@ -32,23 +32,26 @@ MonoBehaviour:
       _onCompletionActions:
       - name: LaunchProjectileBurst
         _type: 8
-        _runtimeObjectKey: 
         _objectPrefab: {fileID: 1120250531953485468, guid: d73e5f2649dfd2940a7c14dd08edd912,
           type: 3}
+        _runtimeKey: Preview
+        _secondRuntimeKey: Second Preview
+        _message: 
+        _audioClip: {fileID: 0}
+        _volume: 0
+        _loopAudio: 0
+        _loopAudioParentKey: 
+        _objectSpawnLocation: 0
+        _objectSpawnOffset: 0
+        _offsetAmount: 0
+        _groundedSpawn: 0
+        _groundLayers:
+          serializedVersion: 2
+          m_Bits: 0
         _childOfSpawnpoint: 0
         _spawnSize: 1
         _spawnLayer: 8
-        _tweenSettings:
-          TweenKey: 
-          TargetObjectKey: 
-          Value: 0
-          Action: 0
-          SeperateAxis: 0
-          ChangeValue: 0
-          ChangeVector: {x: 0, y: 0, z: 0}
-          Duration: 0
-          Loop: 0
-          LoopType: 0
+        _rotateTowardsSpawnPoint: 0
         _shootDirection: 2
         _projectileSpeed: 8
         _projectileLifetime: 4
@@ -71,13 +74,19 @@ MonoBehaviour:
         - rid: 2330997922766520393
         _projectileCount: 3
         _burstSpread: 0.3
-        _audioClip: {fileID: 0}
-        _volume: 0
-        _loopAudio: 0
-        _audioRuntimeKey: 
-        _loopAudioParentKey: 
-        _message: 
-      _finalStep: 1
+        _summonedObjectAction: 0
+        _summonedObjectLifetime: 0
+        _tweenSettings:
+          TweenKey: 
+          Value: 0
+          Action: 0
+          SeperateAxis: 0
+          ChangeValue: 0
+          ChangeVector: {x: 0, y: 0, z: 0}
+          Duration: 0
+          Loop: 0
+          LoopType: 0
+      _finalStep: 0
       _nextSteps:
       - _name: 
         _cooldown: 0
@@ -92,10 +101,184 @@ MonoBehaviour:
         _requiredCharge: 0
         RequiredButtonsToBeHeld: 00000000
         _timeoutSeconds: 0
-        _onStartedActions: []
+        _onStartedActions:
+        - name: 
+          _type: 8
+          _objectPrefab: {fileID: 0}
+          _runtimeKey: Preview
+          _secondRuntimeKey: Second Preview
+          _message: 
+          _audioClip: {fileID: 0}
+          _volume: 0
+          _loopAudio: 0
+          _loopAudioParentKey: 
+          _objectSpawnLocation: 0
+          _objectSpawnOffset: 2
+          _offsetAmount: 0
+          _groundedSpawn: 1
+          _groundLayers:
+            serializedVersion: 2
+            m_Bits: 0
+          _childOfSpawnpoint: 0
+          _spawnSize: 1
+          _spawnLayer: 0
+          _rotateTowardsSpawnPoint: 0
+          _shootDirection: 0
+          _projectileSpeed: 5
+          _projectileLifetime: 10
+          _targetedProjectile: 0
+          _targetSettings:
+            EntityFilter: 0
+            Method: 0
+            Source: 0
+            Direction: 0
+            Selection: 0
+            IgnoredLayers:
+              serializedVersion: 2
+              m_Bits: 0
+            CastDistance: 0
+            CastSize: 0
+          _projectileModifiers: []
+          _projectileCallbacks: []
+          _projectileCount: 2
+          _burstSpread: 0
+          _summonedObjectAction: 0
+          _summonedObjectLifetime: 0
+          _tweenSettings:
+            TweenKey: 
+            Value: 0
+            Action: 0
+            SeperateAxis: 0
+            ChangeValue: 0
+            ChangeVector: {x: 0, y: 0, z: 0}
+            Duration: 0
+            Loop: 0
+            LoopType: 0
+        - name: 
+          _type: 3
+          _objectPrefab: {fileID: 0}
+          _runtimeKey: Preview
+          _secondRuntimeKey: Second Preview
+          _message: 
+          _audioClip: {fileID: 0}
+          _volume: 0
+          _loopAudio: 0
+          _loopAudioParentKey: 
+          _objectSpawnLocation: 0
+          _objectSpawnOffset: 0
+          _offsetAmount: 0
+          _groundedSpawn: 0
+          _groundLayers:
+            serializedVersion: 2
+            m_Bits: 0
+          _childOfSpawnpoint: 0
+          _spawnSize: 1
+          _spawnLayer: 0
+          _rotateTowardsSpawnPoint: 0
+          _shootDirection: 0
+          _projectileSpeed: 5
+          _projectileLifetime: 10
+          _targetedProjectile: 0
+          _targetSettings:
+            EntityFilter: 0
+            Method: 0
+            Source: 0
+            Direction: 0
+            Selection: 0
+            IgnoredLayers:
+              serializedVersion: 2
+              m_Bits: 0
+            CastDistance: 0
+            CastSize: 0
+          _projectileModifiers: []
+          _projectileCallbacks: []
+          _projectileCount: 0
+          _burstSpread: 0
+          _summonedObjectAction: 0
+          _summonedObjectLifetime: 0
+          _tweenSettings:
+            TweenKey: 
+            Value: 0
+            Action: 0
+            SeperateAxis: 0
+            ChangeValue: 0
+            ChangeVector: {x: 0, y: 0, z: 0}
+            Duration: 0
+            Loop: 0
+            LoopType: 0
         _onCompletionActions: []
-        _finalStep: 1
-        _nextSteps: []
+        _finalStep: 0
+        _nextSteps:
+        - _name: New Step
+          _cooldown: 0
+          _eventType: 0
+          _button: 0
+          _gesture:
+            _gestureType: 0
+            _direction: 0
+            _velocitySpace: 0
+            _overrideMinimumSpeed: 0
+            _minimumSpeed: 0
+          _requiredCharge: 0
+          RequiredButtonsToBeHeld: 
+          _timeoutSeconds: 0
+          _onStartedActions: []
+          _onCompletionActions: []
+          _finalStep: 0
+          _nextSteps:
+          - _name: New Step
+            _cooldown: 0
+            _eventType: 0
+            _button: 0
+            _gesture:
+              _gestureType: 0
+              _direction: 0
+              _velocitySpace: 0
+              _overrideMinimumSpeed: 0
+              _minimumSpeed: 0
+            _requiredCharge: 0
+            RequiredButtonsToBeHeld: 
+            _timeoutSeconds: 0
+            _onStartedActions: []
+            _onCompletionActions: []
+            _finalStep: 1
+            _nextSteps: []
+          - _name: New Step
+            _cooldown: 0
+            _eventType: 0
+            _button: 0
+            _gesture:
+              _gestureType: 0
+              _direction: 0
+              _velocitySpace: 0
+              _overrideMinimumSpeed: 0
+              _minimumSpeed: 0
+            _requiredCharge: 0
+            RequiredButtonsToBeHeld: 
+            _timeoutSeconds: 0
+            _onStartedActions: []
+            _onCompletionActions: []
+            _finalStep: 1
+            _nextSteps: []
+  - _name: Route 2
+    _firstStep:
+      _name: 
+      _cooldown: 0
+      _eventType: 0
+      _button: 0
+      _gesture:
+        _gestureType: 0
+        _direction: 0
+        _velocitySpace: 0
+        _overrideMinimumSpeed: 0
+        _minimumSpeed: 0
+      _requiredCharge: 0
+      RequiredButtonsToBeHeld: 
+      _timeoutSeconds: 0
+      _onStartedActions: []
+      _onCompletionActions: []
+      _finalStep: 1
+      _nextSteps: []
   references:
     version: 2
     RefIds:

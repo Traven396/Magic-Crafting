@@ -6,16 +6,18 @@ namespace AgeOfEnlightenment.Spellcasting
     public static class TweenTranslator
     {
 
-        public static Tweener CreateTweener(RouteTweenSettings settings, SpellActionContext context)
+        public static Tweener CreateTweener(RouteStepAction action, SpellActionContext context)
         {
             Tweener createdTween = null;
 
             //We check and see if there is an actual runtime object with the desired tag
-            if (!context.TryGetRuntimeObject(settings.TargetObjectKey, out GameObject targetGameObject))
+            if (!context.TryGetRuntimeObject(action.RuntimeKey, out GameObject targetGameObject))
             {
                 Debug.LogError("Cannot find that object in runtime");
                 return null;
             }
+
+            var settings = action.TweenSettings;
 
             switch (settings.Value)
             {

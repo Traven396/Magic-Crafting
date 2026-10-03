@@ -34,7 +34,7 @@ public class WandFrame : MonoBehaviour
 
     XRGrabInteractable grabInteractable;
 
-    private void Start()
+    private void Awake()
     {
         capRenderer = WandCap.GetComponent<Renderer>();
         bottomRenderer = WandBottom.GetComponent<Renderer>();

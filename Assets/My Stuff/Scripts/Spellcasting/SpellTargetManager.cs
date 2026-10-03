@@ -67,7 +67,7 @@ namespace AgeOfEnlightenment.Spellcasting
 			if (hitEntities.Count == 0)
 				return null;
 
-			if(settings.Selection == TargetSelection.Closest || settings.Selection == TargetSelection.Furthest)
+			if(settings.Selection == TargetSelection.ClosestEntity || settings.Selection == TargetSelection.FurthestEntity)
 			{
 				//If we need to worry about the distance to the entities we sort them by distance to the source
 				hitEntities.Sort((ent1, ent2) =>
@@ -84,9 +84,9 @@ namespace AgeOfEnlightenment.Spellcasting
 				});
 			}
 
-			if (settings.Selection == TargetSelection.Closest)
+			if (settings.Selection == TargetSelection.ClosestEntity)
 				return hitEntities[0];
-			if (settings.Selection == TargetSelection.Furthest)
+			if (settings.Selection == TargetSelection.FurthestEntity)
 				return hitEntities.Last();
 			else
 				return null;

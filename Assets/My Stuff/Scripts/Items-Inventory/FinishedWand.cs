@@ -69,11 +69,16 @@ public class FinishedWand : MonoBehaviour
     {
         _GrabInteractable.activated.AddListener(ActivateWand_Press);
         _GrabInteractable.deactivated.AddListener(ActivateWand_Release);
+
+
+        _GrabInteractable.selectExited.AddListener(Wand_Dropped);
     }
     private void OnDisable()
     {
         _GrabInteractable.activated.RemoveListener(ActivateWand_Press);
         _GrabInteractable.deactivated.RemoveListener(ActivateWand_Release);
+
+        _GrabInteractable.selectExited.RemoveListener(Wand_Dropped);
     }
     //It will also intialize itself to determine it's full stats when it is created.
     public void InitializeWand(ProtoWand initialWand)
@@ -125,5 +130,9 @@ public class FinishedWand : MonoBehaviour
     void ActivateWand_Release(DeactivateEventArgs args)
     {
         _Spellcaster.SpellButton_Release(SpellButton.Primary);
+    }
+    void Wand_Dropped(SelectExitEventArgs args)
+    {
+        _Spellcaster.CancelAllCasting();
     }
 }

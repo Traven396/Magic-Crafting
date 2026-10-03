@@ -18,19 +18,11 @@ namespace AgeOfEnlightenment.Spellcasting
         ChargeTimeReached
     }
 
-    public enum RouteStepActionType
-    {
-        None,
-        Custom,
-        SpawnObjectAtCastOrigin,
-        DestroyObjects,
-        PlayAudio,
-        LaunchProjectile,
-        LogMessage,
-        TweenObject,
-        LaunchProjectileBurst
-    }
+    
     public enum SpellShootDirection { Left, Right, Up, Down, Forward, Back, PlayerDirection, PlayerDirectionWithCastVelocity }
+    
+
+
     //This is a way for in the inspector for me to designate what kind of gesture I want to have the player perform.
     //Maybe in the future I can make this more beginner friendly? But for now I know what the different spaces are and everything
     [Serializable]
@@ -119,9 +111,10 @@ namespace AgeOfEnlightenment.Spellcasting
     }
     public enum TargetSelection
     {
-        Closest,
-        Furthest,
-        All
+        ClosestEntity,
+        FurthestEntity,
+        AllEntity,
+        Point
     }
     public enum TargetSource
     {
@@ -151,174 +144,8 @@ namespace AgeOfEnlightenment.Spellcasting
         [ShowIf("sizedType")] public float CastSize;
 
     }
-    #endregion
-
-
-    #region Tweening
-
-    public enum RouteTweenValue
-    {
-        Scale,
-        Local_Position,
-        World_Position,
-        Rotation
-    }
-    public enum RouteTweenAction
-    {
-        Add, //Increase the value by this amount
-        Subtract, //Lower the value by the amount
-        To, //Change directly to this value no matter the starting value
-        From, //Change from this value back to start
-        Punch, //Punch the object, causing it to spring back and forth
-        Shake //Shakes the object, causing random changes to the value
-    }
-
-    [Serializable]
-    public struct RouteTweenSettings
-    {
-        public string TweenKey;
-        public string TargetObjectKey;
-        [Space(10)]
-        public RouteTweenValue Value;
-        public RouteTweenAction Action;
-        [Space(10)]
-        public bool SeperateAxis;
-
-        [HideIf("SeperateAxis")] public float ChangeValue;
-        [ShowIf("SeperateAxis")] public Vector3 ChangeVector;
-
-        [Space(10)]
-        public float Duration;
-        public bool Loop;
-        [ShowIf("Loop")] public LoopType LoopType;
-    }
-
 
     #endregion
-
-    [Serializable]
-    public class RouteStepAction
-    {
-
-        //These are the actions that can happen when a route is reached or finished.
-        //They allow for progressive changes to the spell as the player "moves" through it
-        [HideInInspector] public string name = "";
-        
-        [OnValueChanged("ChangeNameStringForOrganization")]
-        [SerializeField] RouteStepActionType _type;
-
-
-        bool gameObjectType => _type == RouteStepActionType.SpawnObjectAtCastOrigin || _type == RouteStepActionType.LaunchProjectileBurst;
-        bool taggedItemType => _type == RouteStepActionType.SpawnObjectAtCastOrigin || _type == RouteStepActionType.LaunchProjectile || _type == RouteStepActionType.DestroyObjects;
-        bool projectileType => _type == RouteStepActionType.LaunchProjectile || _type == RouteStepActionType.LaunchProjectileBurst;
-        bool audioType => _type == RouteStepActionType.PlayAudio;
-        bool debugType => _type == RouteStepActionType.LogMessage;
-        bool tweenType => _type == RouteStepActionType.TweenObject;
-        bool burstType => _type == RouteStepActionType.LaunchProjectileBurst;
-        // ^ all of these are variables I need to designate so I can only have parts of the settings appear that are necessary to what the Action is doing. It is merely to just make it look nice
-        //very tedious to set up though ngl
-        
-        
-        [Header("Runtime Object Settings")]
-        //This is so that if I want certain parts of a spell to spawn more objects or anything, I have a way to have them affect the other's without passing an actual reference
-        //An action can spawn something tagged as "Target" and then if other steps need to change or destroy it they just need to ask for "Target"
-        [ShowIf("taggedItemType")] [SerializeField] string _runtimeObjectKey = "Preview";
-        [ShowIf("gameObjectType")] [AssetsOnly] [SerializeField] GameObject _objectPrefab;
-        [ShowIf("gameObjectType")] [SerializeField] bool _childOfSpawnpoint;
-        [ShowIf("gameObjectType")] [SerializeField] float _spawnSize = 1; 
-        [ShowIf("gameObjectType")] [SerializeField] int _spawnLayer;
-
-        [Header("Tween Settings")]
-        [ShowIf("tweenType")] [SerializeField] RouteTweenSettings _tweenSettings;
-
-        [Header("Projectile Settings")]
-        [ShowIf("projectileType")] [SerializeField] SpellShootDirection _shootDirection;
-        [ShowIf("projectileType")] [SerializeField] float _projectileSpeed = 5f;
-        [ShowIf("projectileType")] [SerializeField] float _projectileLifetime = 10f;
-        
-        [ShowIf("projectileType")] [SerializeField] bool _targetedProjectile;
-        [ShowIf("_targetedProjectile")] [SerializeField] TargetingSettings _targetSettings;
-
-
-
-        [ListViewSettings(ShowFoldoutHeader = false, ShowBoundCollectionSize = false)]
-        [Header("Projectile Modifiers")]
-        [ShowIf("projectileType")] [SerializeReference] List<SpellProjectileBehaviourModifier> _projectileModifiers = new();
-
-        [ListViewSettings (ShowFoldoutHeader = false, ShowBoundCollectionSize = false)]
-        [Space(5f)]
-        [Header("Projectile Callbacks")]
-        [ShowIf("projectileType")] [SerializeReference] List<SpellProjectileCallbackAction> _projectileCallbacks = new();
-
-        [Header("Burst Settings")]
-        [ShowIf("burstType")] [SerializeField] int _projectileCount;
-        [ShowIf("burstType")] [SerializeField] float _burstSpread;
-
-        [Header("Audio Settings")]
-        [ShowIf("audioType")] [SerializeField] AudioClip _audioClip;
-        [ShowIf("audioType")] [SerializeField] float _volume;
-        [ShowIf("audioType")] [SerializeField] bool _loopAudio;
-        [ShowIf("_loopAudio")] [SerializeField] string _audioRuntimeKey;
-        [Tooltip("The Key for the object the looped audio should follow. If left blank then it will attach to the cast origin")]
-        [ShowIf("_loopAudio")] [SerializeField] string _loopAudioParentKey; 
-
-
-        [Header("Debug Settings")]
-        [ShowIf("debugType")] [SerializeField] string _message;
-        
-        public RouteStepActionType Type => _type;
-        public string RuntimeObjectKey => _runtimeObjectKey;
-        public bool ChildOfSpawnpoint => _childOfSpawnpoint;
-        public float SpawnSize => _spawnSize;
-        public int SpawnLayer => _spawnLayer;
-
-        public GameObject Prefab => _objectPrefab;
-        public SpellShootDirection ShootDirection => _shootDirection;
-        public float ProjectileSpeed => _projectileSpeed;
-        public float ProjectileLifetime => _projectileLifetime;
-        public bool TargetedProjectile => _targetedProjectile;
-        public TargetingSettings TargetSettings => _targetSettings;
-
-        public RouteTweenSettings TweenSettings => _tweenSettings;
-
-
-        public List<SpellProjectileBehaviourModifier> ProjectileModifiers => _projectileModifiers;
-        public List<SpellProjectileCallbackAction> ProjectileCallbacks => _projectileCallbacks;
-
-
-        public AudioClip AudioClip => _audioClip;
-        public float Volume => _volume;
-
-
-        public string Message => _message;
-
-        public int ProjectileCount => _projectileCount;
-        public float BurstSpread => _burstSpread;
-
-        public bool LoopAudio => _loopAudio;
-        public string AudioRuntimeKey => _audioRuntimeKey;
-        public string LoopAudioParentKey => _loopAudioParentKey;
-
-        public bool IsValid()
-        {
-            if (_type == RouteStepActionType.SpawnObjectAtCastOrigin && _objectPrefab == null) return false;
-            if (_type == RouteStepActionType.LaunchProjectile && _projectileSpeed <= 0f) return false;
-            if (_type == RouteStepActionType.LaunchProjectile && _projectileLifetime <= 0f) return false;
-
-            if(audioType && !_audioClip)
-            {
-                Debug.LogError("No audio clip in step");
-                return false;
-            }
-
-            return true;
-        }
-        //This method is called whenever the Type variable is changed, and it sets the name variable to what we want it to be so that it shows in the list
-        void ChangeNameStringForOrganization(RouteStepActionType _newType)
-        {
-            name = _newType.ToString();
-        }
-    }
     
     [Serializable]
 	public class RouteStep

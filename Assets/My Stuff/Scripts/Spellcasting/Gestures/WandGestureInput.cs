@@ -4,6 +4,9 @@ namespace AgeOfEnlightenment.Spellcasting
     using System.Collections.Generic;
     using FoxheadDev.GestureDetection;
     using UnityEngine;
+    using UnityEngine.XR.Interaction.Toolkit;
+    using UnityEngine.XR.Interaction.Toolkit.Interactables;
+    using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
     public class WandGestureInput : MonoBehaviour
     {
@@ -23,6 +26,8 @@ namespace AgeOfEnlightenment.Spellcasting
         [SerializeField] private Transform _trackedTransform;
         [SerializeField] private Transform _mainBodyTransform;
 
+        XRGrabInteractable _interactable;
+
         private readonly Dictionary<string, GestureProbe> _gestureProbes = new Dictionary<string, GestureProbe>();
 
         private PhysicsTracker _physicsTracker;
@@ -30,16 +35,36 @@ namespace AgeOfEnlightenment.Spellcasting
 
         private void Awake()
         {
+            _interactable = GetComponent<XRGrabInteractable>();
+
             EnsurePhysicsTracker();
         }
-        //private void OnEnable()
-        //{
-        //    GestureRecognized += DebugGesture;
-        //}
-        //private void OnDisable()
-        //{
-        //    GestureRecognized -= DebugGesture;
-        //}
+        private void OnEnable()
+        {
+            _interactable.selectEntered.AddListener(WandGrabbed);
+            GestureRecognized += DebugGesture;
+        }
+        private void OnDisable()
+        {
+            _interactable.selectEntered.RemoveListener(WandGrabbed);
+            GestureRecognized -= DebugGesture;
+        }
+
+        public void WandGrabbed(SelectEnterEventArgs args)
+        {
+            if(args.interactorObject.handedness != InteractorHandedness.Left)
+            {
+                //If the interactor that picked up the wand is Right handed or Neither
+                _physicsTracker.LeftHanded = false;
+            }
+            else
+            {
+                //The tracker is left handed
+                _physicsTracker.LeftHanded = true;
+            }
+        }
+
+
         public PhysicsTracker GetTracker()
         {
             if (_physicsTracker == null)
@@ -49,7 +74,7 @@ namespace AgeOfEnlightenment.Spellcasting
         }
         void DebugGesture(GestureSpec spec)
         {
-            Debug.Log("Valid gesture: " + _physicsTracker.AccelerationStrength.ToString("#.00"));
+            //Debug.Log("LeftHand: " + _physicsTracker.LeftHanded +  " | Valid gesture: " + _physicsTracker.ViewSpaceVelocity.ToString("#.0") + " | Direction: " + spec.Direction);
         }
         private void Update()
         {

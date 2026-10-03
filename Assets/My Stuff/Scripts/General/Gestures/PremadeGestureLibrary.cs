@@ -80,14 +80,26 @@ namespace FoxheadDev.GestureDetection
                     tracker.ViewSpaceVelocity.MostlyZ();
                     break;
                 case GestureDirection.InwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.z >= minVelocity &&
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.z >= minVelocity &&
                         tracker.ViewSpaceVelocity.x >= minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyZ() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.z >= minVelocity &&
+                        tracker.ViewSpaceVelocity.x <= -minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyZ() &&
                         tracker.ViewSpaceVelocity.MostlyX();
                     break;
                 case GestureDirection.OutwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.z >= minVelocity &&
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.z >= minVelocity &&
                         tracker.ViewSpaceVelocity.x <= -minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyZ() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.z >= minVelocity &&
+                        tracker.ViewSpaceVelocity.x >= minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyZ() &&
                         tracker.ViewSpaceVelocity.MostlyX();
                     break;
@@ -148,14 +160,25 @@ namespace FoxheadDev.GestureDetection
                     tracker.ViewSpaceVelocity.MostlyZ();
                     break;
                 case GestureDirection.InwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.z <= -minVelocity &&
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.z <= -minVelocity &&
+                        tracker.ViewSpaceVelocity.x >= minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyZ() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.z <= -minVelocity &&
                         tracker.ViewSpaceVelocity.x <= -minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyZ() &&
                         tracker.ViewSpaceVelocity.MostlyX();
-                    
                     break;
                 case GestureDirection.OutwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.z <= -minVelocity && 
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.z <= -minVelocity &&
+                        tracker.ViewSpaceVelocity.x <= -minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyZ() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.z <= -minVelocity &&
                         tracker.ViewSpaceVelocity.x >= minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyZ() &&
                         tracker.ViewSpaceVelocity.MostlyX();
@@ -217,13 +240,25 @@ namespace FoxheadDev.GestureDetection
                     tracker.ViewSpaceVelocity.MostlyZ();
                     break;
                 case GestureDirection.InwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.x <= -minVelocity &&
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.x <= -minVelocity &&
+                        tracker.ViewSpaceVelocity.x >= minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyX() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.x <= -minVelocity &&
                         tracker.ViewSpaceVelocity.x <= -minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyX() &&
                         tracker.ViewSpaceVelocity.MostlyX();
                     break;
                 case GestureDirection.OutwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.x <= -minVelocity &&
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.x <= -minVelocity &&
+                        tracker.ViewSpaceVelocity.x >= -minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyX() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.x <= -minVelocity &&
                         tracker.ViewSpaceVelocity.x >= minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyX() &&
                         tracker.ViewSpaceVelocity.MostlyX();
@@ -248,8 +283,6 @@ namespace FoxheadDev.GestureDetection
 
             switch (direction)
             {
-                // These first two cases on Left and Right have the weird conditional at the end because we are Flipping the X axis so that gestures are universal for each hand
-                //The ? means that if the physics tracker IS the left hand, we use the >= side of it, and if its not the left hand we use the other
                 case GestureDirection.Left:
                     gesture = () => tracker.SelfSpaceVelocity.x >= minVelocity && 
                     tracker.ViewSpaceVelocity.x <= -minVelocity &&
@@ -287,13 +320,25 @@ namespace FoxheadDev.GestureDetection
                     tracker.ViewSpaceVelocity.MostlyZ();
                     break;
                 case GestureDirection.InwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.x >= minVelocity &&
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.x >= minVelocity &&
+                        tracker.ViewSpaceVelocity.x >= minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyX() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.x >= minVelocity &&
                         tracker.ViewSpaceVelocity.x <= -minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyX() &&
                         tracker.ViewSpaceVelocity.MostlyX();
                     break;
                 case GestureDirection.OutwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.x >= minVelocity &&
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.x >= minVelocity &&
+                        tracker.ViewSpaceVelocity.x <= -minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyX() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.x >= minVelocity &&
                         tracker.ViewSpaceVelocity.x >= minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyX() &&
                         tracker.ViewSpaceVelocity.MostlyX();
@@ -355,13 +400,25 @@ namespace FoxheadDev.GestureDetection
                     tracker.ViewSpaceVelocity.MostlyZ();
                     break;
                 case GestureDirection.InwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.y >= minVelocity && 
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.y >= minVelocity &&
+                        tracker.ViewSpaceVelocity.x >= minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyY() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.y >= minVelocity &&
                         tracker.ViewSpaceVelocity.x <= -minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyY() &&
                         tracker.ViewSpaceVelocity.MostlyX();
                     break;
                 case GestureDirection.OutwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.y >= minVelocity &&
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.y >= minVelocity &&
+                        tracker.ViewSpaceVelocity.x <= -minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyY() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.y >= minVelocity &&
                         tracker.ViewSpaceVelocity.x >= minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyY() &&
                         tracker.ViewSpaceVelocity.MostlyX();
@@ -423,14 +480,26 @@ namespace FoxheadDev.GestureDetection
                     tracker.ViewSpaceVelocity.MostlyZ();
                     break;
                 case GestureDirection.InwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.y <= -minVelocity && 
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.y <= -minVelocity &&
+                        tracker.ViewSpaceVelocity.x >= minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyY() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.y <= -minVelocity &&
                         tracker.ViewSpaceVelocity.x <= -minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyY() &&
                         tracker.ViewSpaceVelocity.MostlyX();
                     break;
                 case GestureDirection.OutwardHoriz:
-                        gesture = () => tracker.SelfSpaceVelocity.y <= -minVelocity && 
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.SelfSpaceVelocity.y <= -minVelocity &&
                         tracker.ViewSpaceVelocity.x <= -minVelocity &&
+                        tracker.SelfSpaceVelocity.MostlyY() &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.SelfSpaceVelocity.y <= -minVelocity &&
+                        tracker.ViewSpaceVelocity.x >= minVelocity &&
                         tracker.SelfSpaceVelocity.MostlyY() &&
                         tracker.ViewSpaceVelocity.MostlyX();
                     break;
@@ -743,12 +812,23 @@ namespace FoxheadDev.GestureDetection
                     tracker.ViewSpaceVelocity.MostlyZ();
                     break;
                 case GestureDirection.InwardHoriz:
-                    gesture = () => tracker.ViewSpaceVelocity.x <= -minVelocity &&
-                    tracker.ViewSpaceVelocity.MostlyX();
+                    gesture = () => tracker.LeftHanded ?
+                        tracker.ViewSpaceVelocity.x >= minVelocity &&
+                        tracker.ViewSpaceVelocity.MostlyX()
+                    :
+                        tracker.ViewSpaceVelocity.x <= -minVelocity &&
+                        tracker.ViewSpaceVelocity.MostlyX();
+                    
                     break;
                 case GestureDirection.OutwardHoriz:
-                    gesture = () => tracker.ViewSpaceVelocity.x >= minVelocity &&
-                    tracker.ViewSpaceVelocity.MostlyX();
+                    gesture = () => tracker.LeftHanded ? 
+                    //If the tracker is left handed, then we start checking the opposite here
+                        tracker.ViewSpaceVelocity.x <= -minVelocity &&
+                        tracker.ViewSpaceVelocity.MostlyX() 
+                    :
+                        tracker.ViewSpaceVelocity.x >= minVelocity &&
+                        tracker.ViewSpaceVelocity.MostlyX();
+
                     break;
             }
 

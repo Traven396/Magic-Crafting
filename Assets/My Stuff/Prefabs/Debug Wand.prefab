@@ -81,7 +81,6 @@ MonoBehaviour:
   _activeSpell: {fileID: 0}
   _gestureInput: {fileID: 3922258054206595488}
   _castOriginPoint: {fileID: 3626063209173884548}
-  GestureInput: {fileID: 3922258054206595488}
 --- !u!54 &1810920343445348236
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -91,7 +90,7 @@ Rigidbody:
   m_GameObject: {fileID: 2187894601612581814}
   serializedVersion: 4
   m_Mass: 1
-  m_Drag: 0
+  m_Drag: 0.1
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -376,7 +375,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.012010409
+  m_Radius: 0.02
   m_Height: 0.43044096
   m_Direction: 1
   m_Center: {x: 0, y: 0.14640328, z: 0}

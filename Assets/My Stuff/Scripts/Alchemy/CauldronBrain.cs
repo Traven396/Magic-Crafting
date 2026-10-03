@@ -1,6 +1,5 @@
 using AgeOfEnlightenment.Stats;
 using Alchemy.Inspector;
-using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -196,13 +195,12 @@ public class CauldronBrain : MonoBehaviour, ITriggerable
         //Need to move the collider in the center down
         //Both the trigger and the physical one
         //------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-        if (fillAmount == 1)
-        {
-            CauldronInternalCollider.size = new Vector3(CauldronInternalCollider.size.x, initialColliderSize * (1 - fillAmount), CauldronInternalCollider.size.z);
-            CauldronInternalCollider.center = new Vector3(CauldronInternalCollider.center.x, -CauldronInternalCollider.bounds.extents.y, CauldronInternalCollider.center.z);
 
-            CauldronIngredientConvert?.Invoke(finishedIngredient, fillAmount * 100); 
-        }
+        CauldronInternalCollider.size = new Vector3(CauldronInternalCollider.size.x, initialColliderSize * (1 - fillAmount), CauldronInternalCollider.size.z);
+        CauldronInternalCollider.center = new Vector3(CauldronInternalCollider.center.x, -CauldronInternalCollider.bounds.extents.y, CauldronInternalCollider.center.z);
+
+        CauldronIngredientConvert?.Invoke(finishedIngredient, fillAmount * 100); 
+        
 
         //Regardless of which path we destroy that ingredient as it becomes converted
         //But we do it after the event call so it has the location and stuff to spawn things
@@ -414,7 +412,9 @@ public class CauldronBrain : MonoBehaviour, ITriggerable
             CauldronStir?.Invoke(CurrentStirAmount);
 
             //While stirring we are setting the value to 0 so the recipe doesnt try and progress in the middle of stirring.
-            recipeStepTimer = 0;
+
+            if(_stirringStick.CircleAmount.Abs() > .5f)
+                recipeStepTimer = 0;
         }
     }
 

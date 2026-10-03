@@ -89,12 +89,18 @@ public class GemCuttingApparatus : MonoBehaviour
         _CurrentInsertedGem.transform.rotation = SpindleSocket.attachTransform.rotation;
 
         if (GuideSocket.hasSelection)
+        { 
             _CurrentInsertedGem.CanGrind = true;
+            GuideSocket.socketActive = false;
+        }
     }
     void GemRemoved(SelectExitEventArgs args) 
     {
         if(GuideSocket.hasSelection)
+        { 
             _CurrentInsertedGem.SetGemQuality(CalculateShapeAccuracy());
+            GuideSocket.socketActive = true;
+        }
 
         _CurrentInsertedGem = null;
 
@@ -146,7 +152,7 @@ public class GemCuttingApparatus : MonoBehaviour
 
         if (_CurrentInsertedGem)
         {
-            
+            GuideSocket.socketActive = false;
             _CurrentInsertedGem.CanGrind = true;
         }
     }

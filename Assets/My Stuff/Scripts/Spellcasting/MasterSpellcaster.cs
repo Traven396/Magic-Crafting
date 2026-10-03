@@ -24,6 +24,7 @@ namespace AgeOfEnlightenment.Spellcasting
         List<SpellcastingSession> _activeSessions = new();
         List<SpellcastingSession> _completedSessions = new();
 
+        
 
         private void Awake()
         {

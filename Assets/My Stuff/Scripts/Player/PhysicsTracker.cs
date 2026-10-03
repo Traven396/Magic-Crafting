@@ -11,6 +11,7 @@ namespace FoxheadDev.GestureDetection
 	{
 		public Transform TrackedTransform { get; private set; }
 		public Transform MainBodyTransform { get; private set; }
+        public bool LeftHanded = false;
 
         #region Constructors + Setters
         public PhysicsTracker(Transform tracked, Transform mainBody)
@@ -139,7 +140,7 @@ namespace FoxheadDev.GestureDetection
         //This is a read-only value for how the hand is moving in reference to itself
         //This is what most things will be checked against, since we want to know what direction the hand is moving
         //This is a better replacement for the DotProdX Y and Z from the previous versions.
-        public Vector3 SelfSpaceVelocity => TrackedTransform.InverseTransformVector(Velocity);
+        public Vector3 SelfSpaceVelocity => LeftHanded ? TrackedTransform.InverseTransformVector(Velocity.InvertX()) : TrackedTransform.InverseTransformVector(Velocity);
         public Vector3 NonSmoothed_SelfSpaceVelocity => TrackedTransform.InverseTransformVector(NonSmoothed_Velocity);
         //This is how the hand is moving in reference to the head. This can give us a sense of left and right depending on which direction the player is looking
         //This does fail if you try to perform the actions on a different side than in front of you, but that kinda makes sense tbh
@@ -155,7 +156,7 @@ namespace FoxheadDev.GestureDetection
         public Vector3 AngularAxis { get; private set; }
         public Vector3 AngularVelocity { get; private set; }
         //This is the velocity of the tips of the fingers. This is used for detecting flicking.
-        public Vector3 SelfSpaceAngularVelocity { get => TrackedTransform.InverseTransformDirection(AngularVelocity); }
+        public Vector3 SelfSpaceAngularVelocity { get => LeftHanded ? TrackedTransform.InverseTransformDirection(AngularVelocity.InvertY()) : TrackedTransform.InverseTransformDirection(AngularVelocity); }
         public Vector3 ViewSpaceAngularVelocity { get => Camera.main.transform.InverseTransformDirection(AngularVelocity); }
         public float AngularAccelerationStrength { get; private set; } // This value can be negative, for deceleration
         public Vector3 AngularAcceleration { get; private set; } 

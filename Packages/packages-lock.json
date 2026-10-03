@@ -7,6 +7,13 @@
       "dependencies": {},
       "hash": "33e88d06919e847a4c5c6adca4a928e418c1ea69"
     },
+    "com.thekiwicoder.behaviourtreeditor": {
+      "version": "https://github.com/thekiwicoder0/UnityBehaviourTreeEditor.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "39b3e8b71f3aa9eef50a413d0b792f30a31b2098"
+    },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
       "depth": 0,

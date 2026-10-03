@@ -15,7 +15,7 @@ public class SpellGem : MonoBehaviour
     public MeshFilter Filter => _Filter;
     Renderer _Renderer;
     public Renderer Renderer => _Renderer;
-    private void Start()
+    private void Awake()
     {
         _Filter = GetComponent<MeshFilter>();
         _Renderer = GetComponent<Renderer>();

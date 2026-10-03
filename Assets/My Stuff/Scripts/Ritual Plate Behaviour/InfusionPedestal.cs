@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class InfusionPedestal : MonoBehaviour
 {
@@ -53,7 +52,7 @@ public class InfusionPedestal : MonoBehaviour
             Quaternion targetRotation = Quaternion.Euler(0f, currentYRotation, 0f);
 
             // 3. Find the difference between where we are and where we want to be
-            Quaternion rotationDifference = targetRotation * Quaternion.Inverse(transform.rotation);
+            Quaternion rotationDifference = targetRotation * Quaternion.Inverse(FloatingTarget.rotation);
 
             // 4. Convert the difference to an angle-axis vector
             rotationDifference.ToAngleAxis(out float angleInDegrees, out Vector3 rotationAxis);

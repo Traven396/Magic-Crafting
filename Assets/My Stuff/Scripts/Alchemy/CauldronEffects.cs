@@ -135,7 +135,8 @@ public class CauldronEffects : MonoBehaviour
     {
         CauldronStepEffect_Update(stepEffects);
 
-        SoundManagerSO.PlayClipAtPoint(StepProgressSound, transform.position + Vector3.up, StepProgressSoundVolume);
+        if(StepProgressSound)
+            SoundManagerSO.PlayClipAtPoint(StepProgressSound, transform.position + Vector3.up, StepProgressSoundVolume);
     }
 
 

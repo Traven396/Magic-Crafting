@@ -1,0 +1,540 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca11283d297e3674f8aa02f811dd1754, type: 3}
+  m_Name: Water Wave
+  m_EditorClassIdentifier: 
+  _ActivationRoutes:
+  - _name: Summon Wall
+    _firstStep:
+      _name: Complete first gesture with trigger held
+      _cooldown: 0.1
+      _eventType: 2
+      _button: 0
+      _gesture:
+        _gestureType: 4
+        _direction: 7
+        _velocitySpace: 0
+        _overrideMinimumSpeed: 0
+        _minimumSpeed: 0
+      _requiredCharge: 0
+      RequiredButtonsToBeHeld: 00000000
+      _timeoutSeconds: 0
+      _onStartedActions:
+      - name: LogMessage
+        _type: 5
+        _objectPrefab: {fileID: 0}
+        _runtimeKey: Preview
+        _secondRuntimeKey: Second Preview
+        _message: Outward motion
+        _audioClip: {fileID: 0}
+        _volume: 0
+        _loopAudio: 0
+        _loopAudioParentKey: 
+        _objectSpawnLocation: 0
+        _objectSpawnOffset: 0
+        _offsetAmount: 0
+        _groundedSpawn: 0
+        _groundLayers:
+          serializedVersion: 2
+          m_Bits: 0
+        _childOfSpawnpoint: 0
+        _spawnSize: 0
+        _spawnLayer: 0
+        _rotateTowardsSpawnPoint: 0
+        _shootDirection: 0
+        _projectileSpeed: 0
+        _projectileLifetime: 0
+        _targetedProjectile: 0
+        _targetSettings:
+          EntityFilter: 0
+          Method: 0
+          Source: 0
+          Direction: 0
+          Selection: 0
+          IgnoredLayers:
+            serializedVersion: 2
+            m_Bits: 0
+          CastDistance: 0
+          CastSize: 0
+        _projectileModifiers: []
+        _projectileCallbacks: []
+        _projectileCount: 0
+        _burstSpread: 0
+        _summonedObjectAction: 0
+        _summonedObjectLifetime: 0
+        _tweenSettings:
+          TweenKey: 
+          Value: 0
+          Action: 0
+          SeperateAxis: 0
+          ChangeValue: 0
+          ChangeVector: {x: 0, y: 0, z: 0}
+          Duration: 0
+          Loop: 0
+          LoopType: 0
+      _onCompletionActions: []
+      _finalStep: 0
+      _nextSteps:
+      - _name: Second gesture completed
+        _cooldown: 0.1
+        _eventType: 2
+        _button: 0
+        _gesture:
+          _gestureType: 4
+          _direction: 6
+          _velocitySpace: 0
+          _overrideMinimumSpeed: 0
+          _minimumSpeed: 0
+        _requiredCharge: 0
+        RequiredButtonsToBeHeld: 00000000
+        _timeoutSeconds: 0
+        _onStartedActions:
+        - name: LogMessage
+          _type: 5
+          _objectPrefab: {fileID: 0}
+          _runtimeKey: Preview
+          _secondRuntimeKey: Second Preview
+          _message: Motion inward completed
+          _audioClip: {fileID: 0}
+          _volume: 0
+          _loopAudio: 0
+          _loopAudioParentKey: 
+          _objectSpawnLocation: 0
+          _objectSpawnOffset: 0
+          _offsetAmount: 0
+          _groundedSpawn: 0
+          _groundLayers:
+            serializedVersion: 2
+            m_Bits: 0
+          _childOfSpawnpoint: 0
+          _spawnSize: 0
+          _spawnLayer: 0
+          _rotateTowardsSpawnPoint: 0
+          _shootDirection: 0
+          _projectileSpeed: 0
+          _projectileLifetime: 0
+          _targetedProjectile: 0
+          _targetSettings:
+            EntityFilter: 0
+            Method: 0
+            Source: 0
+            Direction: 0
+            Selection: 0
+            IgnoredLayers:
+              serializedVersion: 2
+              m_Bits: 0
+            CastDistance: 0
+            CastSize: 0
+          _projectileModifiers: []
+          _projectileCallbacks: []
+          _projectileCount: 0
+          _burstSpread: 0
+          _summonedObjectAction: 0
+          _summonedObjectLifetime: 0
+          _tweenSettings:
+            TweenKey: 
+            Value: 0
+            Action: 0
+            SeperateAxis: 0
+            ChangeValue: 0
+            ChangeVector: {x: 0, y: 0, z: 0}
+            Duration: 0
+            Loop: 0
+            LoopType: 0
+        _onCompletionActions: []
+        _finalStep: 0
+        _nextSteps:
+        - _name: Motion upward
+          _cooldown: 0
+          _eventType: 2
+          _button: 0
+          _gesture:
+            _gestureType: 4
+            _direction: 2
+            _velocitySpace: 0
+            _overrideMinimumSpeed: 0
+            _minimumSpeed: 0
+          _requiredCharge: 0
+          RequiredButtonsToBeHeld: 00000000
+          _timeoutSeconds: 0
+          _onStartedActions:
+          - name: 
+            _type: 8
+            _objectPrefab: {fileID: 968674306102656878, guid: f574d448ac9cb494e983798be2c18ab3,
+              type: 3}
+            _runtimeKey: Wall
+            _secondRuntimeKey: Second Preview
+            _message: 
+            _audioClip: {fileID: 0}
+            _volume: 0
+            _loopAudio: 0
+            _loopAudioParentKey: 
+            _objectSpawnLocation: 1
+            _objectSpawnOffset: 1
+            _offsetAmount: 2
+            _groundedSpawn: 1
+            _groundLayers:
+              serializedVersion: 2
+              m_Bits: 1
+            _childOfSpawnpoint: 0
+            _spawnSize: 1
+            _spawnLayer: 0
+            _rotateTowardsSpawnPoint: 1
+            _shootDirection: 0
+            _projectileSpeed: 5
+            _projectileLifetime: 10
+            _targetedProjectile: 0
+            _targetSettings:
+              EntityFilter: 0
+              Method: 0
+              Source: 0
+              Direction: 0
+              Selection: 0
+              IgnoredLayers:
+                serializedVersion: 2
+                m_Bits: 0
+              CastDistance: 0
+              CastSize: 0
+            _projectileModifiers: []
+            _projectileCallbacks: []
+            _projectileCount: 0
+            _burstSpread: 0
+            _summonedObjectAction: 0
+            _summonedObjectLifetime: 0
+            _tweenSettings:
+              TweenKey: 
+              Value: 0
+              Action: 0
+              SeperateAxis: 0
+              ChangeValue: 0
+              ChangeVector: {x: 0, y: 0, z: 0}
+              Duration: 0
+              Loop: 0
+              LoopType: 0
+          - name: 
+            _type: 6
+            _objectPrefab: {fileID: 0}
+            _runtimeKey: Wall
+            _secondRuntimeKey: Second Preview
+            _message: 
+            _audioClip: {fileID: 0}
+            _volume: 0
+            _loopAudio: 0
+            _loopAudioParentKey: 
+            _objectSpawnLocation: 0
+            _objectSpawnOffset: 0
+            _offsetAmount: 0
+            _groundedSpawn: 0
+            _groundLayers:
+              serializedVersion: 2
+              m_Bits: 0
+            _childOfSpawnpoint: 0
+            _spawnSize: 1
+            _spawnLayer: 0
+            _rotateTowardsSpawnPoint: 0
+            _shootDirection: 0
+            _projectileSpeed: 5
+            _projectileLifetime: 10
+            _targetedProjectile: 0
+            _targetSettings:
+              EntityFilter: 0
+              Method: 0
+              Source: 0
+              Direction: 0
+              Selection: 0
+              IgnoredLayers:
+                serializedVersion: 2
+                m_Bits: 0
+              CastDistance: 0
+              CastSize: 0
+            _projectileModifiers: []
+            _projectileCallbacks: []
+            _projectileCount: 0
+            _burstSpread: 0
+            _summonedObjectAction: 0
+            _summonedObjectLifetime: 0
+            _tweenSettings:
+              TweenKey: wallScaling
+              Value: 0
+              Action: 3
+              SeperateAxis: 1
+              ChangeValue: 0
+              ChangeVector: {x: 1, y: 0, z: 1}
+              Duration: 0.5
+              Loop: 0
+              LoopType: 0
+          - name: 
+            _type: 5
+            _objectPrefab: {fileID: 0}
+            _runtimeKey: Preview
+            _secondRuntimeKey: Second Preview
+            _message: WHY ISNT THIS FIRING
+            _audioClip: {fileID: 0}
+            _volume: 0
+            _loopAudio: 0
+            _loopAudioParentKey: 
+            _objectSpawnLocation: 0
+            _objectSpawnOffset: 0
+            _offsetAmount: 0
+            _groundedSpawn: 0
+            _groundLayers:
+              serializedVersion: 2
+              m_Bits: 0
+            _childOfSpawnpoint: 0
+            _spawnSize: 1
+            _spawnLayer: 0
+            _rotateTowardsSpawnPoint: 0
+            _shootDirection: 0
+            _projectileSpeed: 5
+            _projectileLifetime: 10
+            _targetedProjectile: 0
+            _targetSettings:
+              EntityFilter: 0
+              Method: 0
+              Source: 0
+              Direction: 0
+              Selection: 0
+              IgnoredLayers:
+                serializedVersion: 2
+                m_Bits: 0
+              CastDistance: 0
+              CastSize: 0
+            _projectileModifiers: []
+            _projectileCallbacks: []
+            _projectileCount: 0
+            _burstSpread: 0
+            _summonedObjectAction: 0
+            _summonedObjectLifetime: 0
+            _tweenSettings:
+              TweenKey: 
+              Value: 0
+              Action: 0
+              SeperateAxis: 0
+              ChangeValue: 0
+              ChangeVector: {x: 0, y: 0, z: 0}
+              Duration: 0
+              Loop: 0
+              LoopType: 0
+          _onCompletionActions: []
+          _finalStep: 0
+          _nextSteps:
+          - _name: Wave Gesture Started
+            _cooldown: 0
+            _eventType: 2
+            _button: 0
+            _gesture:
+              _gestureType: 4
+              _direction: 5
+              _velocitySpace: 0
+              _overrideMinimumSpeed: 0
+              _minimumSpeed: 0
+            _requiredCharge: 0
+            RequiredButtonsToBeHeld: 00000000
+            _timeoutSeconds: 0
+            _onStartedActions: []
+            _onCompletionActions: []
+            _finalStep: 0
+            _nextSteps:
+            - _name: Wave Gesture Completed
+              _cooldown: 0
+              _eventType: 2
+              _button: 0
+              _gesture:
+                _gestureType: 4
+                _direction: 4
+                _velocitySpace: 0
+                _overrideMinimumSpeed: 0
+                _minimumSpeed: 0
+              _requiredCharge: 0
+              RequiredButtonsToBeHeld: 00000000
+              _timeoutSeconds: 0
+              _onStartedActions: []
+              _onCompletionActions:
+              - name: 
+                _type: 7
+                _objectPrefab: {fileID: 1120250531953485468, guid: d73e5f2649dfd2940a7c14dd08edd912,
+                  type: 3}
+                _runtimeKey: Preview
+                _secondRuntimeKey: Wall
+                _message: 
+                _audioClip: {fileID: 0}
+                _volume: 0
+                _loopAudio: 0
+                _loopAudioParentKey: 
+                _objectSpawnLocation: 3
+                _objectSpawnOffset: 4
+                _offsetAmount: 0.5
+                _groundedSpawn: 0
+                _groundLayers:
+                  serializedVersion: 2
+                  m_Bits: 0
+                _childOfSpawnpoint: 0
+                _spawnSize: 1
+                _spawnLayer: 0
+                _rotateTowardsSpawnPoint: 0
+                _shootDirection: 6
+                _projectileSpeed: 5
+                _projectileLifetime: 10
+                _targetedProjectile: 0
+                _targetSettings:
+                  EntityFilter: 0
+                  Method: 0
+                  Source: 0
+                  Direction: 0
+                  Selection: 0
+                  IgnoredLayers:
+                    serializedVersion: 2
+                    m_Bits: 0
+                  CastDistance: 0
+                  CastSize: 0
+                _projectileModifiers: []
+                _projectileCallbacks: []
+                _projectileCount: 1
+                _burstSpread: 0
+                _summonedObjectAction: 0
+                _summonedObjectLifetime: 0
+                _tweenSettings:
+                  TweenKey: 
+                  Value: 0
+                  Action: 0
+                  SeperateAxis: 0
+                  ChangeValue: 0
+                  ChangeVector: {x: 0, y: 0, z: 0}
+                  Duration: 0
+                  Loop: 0
+                  LoopType: 0
+              - name: 
+                _type: 2
+                _objectPrefab: {fileID: 0}
+                _runtimeKey: Wall
+                _secondRuntimeKey: Second Preview
+                _message: 
+                _audioClip: {fileID: 0}
+                _volume: 0
+                _loopAudio: 0
+                _loopAudioParentKey: 
+                _objectSpawnLocation: 0
+                _objectSpawnOffset: 0
+                _offsetAmount: 0
+                _groundedSpawn: 0
+                _groundLayers:
+                  serializedVersion: 2
+                  m_Bits: 0
+                _childOfSpawnpoint: 0
+                _spawnSize: 1
+                _spawnLayer: 0
+                _rotateTowardsSpawnPoint: 0
+                _shootDirection: 0
+                _projectileSpeed: 5
+                _projectileLifetime: 10
+                _targetedProjectile: 0
+                _targetSettings:
+                  EntityFilter: 0
+                  Method: 0
+                  Source: 0
+                  Direction: 0
+                  Selection: 0
+                  IgnoredLayers:
+                    serializedVersion: 2
+                    m_Bits: 0
+                  CastDistance: 0
+                  CastSize: 0
+                _projectileModifiers: []
+                _projectileCallbacks: []
+                _projectileCount: 0
+                _burstSpread: 0
+                _summonedObjectAction: 0
+                _summonedObjectLifetime: 0
+                _tweenSettings:
+                  TweenKey: 
+                  Value: 0
+                  Action: 0
+                  SeperateAxis: 0
+                  ChangeValue: 0
+                  ChangeVector: {x: 0, y: 0, z: 0}
+                  Duration: 0
+                  Loop: 0
+                  LoopType: 0
+              _finalStep: 1
+              _nextSteps: []
+          - _name: Trigger Released
+            _cooldown: 0
+            _eventType: 1
+            _button: 0
+            _gesture:
+              _gestureType: 0
+              _direction: 0
+              _velocitySpace: 0
+              _overrideMinimumSpeed: 0
+              _minimumSpeed: 0
+            _requiredCharge: 0
+            RequiredButtonsToBeHeld: 
+            _timeoutSeconds: 0
+            _onStartedActions: []
+            _onCompletionActions:
+            - name: 
+              _type: 9
+              _objectPrefab: {fileID: 0}
+              _runtimeKey: Wall
+              _secondRuntimeKey: Second Preview
+              _message: 
+              _audioClip: {fileID: 0}
+              _volume: 0
+              _loopAudio: 0
+              _loopAudioParentKey: 
+              _objectSpawnLocation: 0
+              _objectSpawnOffset: 0
+              _offsetAmount: 0
+              _groundedSpawn: 0
+              _groundLayers:
+                serializedVersion: 2
+                m_Bits: 0
+              _childOfSpawnpoint: 0
+              _spawnSize: 1
+              _spawnLayer: 0
+              _rotateTowardsSpawnPoint: 0
+              _shootDirection: 0
+              _projectileSpeed: 5
+              _projectileLifetime: 10
+              _targetedProjectile: 0
+              _targetSettings:
+                EntityFilter: 0
+                Method: 0
+                Source: 0
+                Direction: 0
+                Selection: 0
+                IgnoredLayers:
+                  serializedVersion: 2
+                  m_Bits: 0
+                CastDistance: 0
+                CastSize: 0
+              _projectileModifiers: []
+              _projectileCallbacks: []
+              _projectileCount: 0
+              _burstSpread: 0
+              _summonedObjectAction: 0
+              _summonedObjectLifetime: 15
+              _tweenSettings:
+                TweenKey: 
+                Value: 0
+                Action: 0
+                SeperateAxis: 0
+                ChangeValue: 0
+                ChangeVector: {x: 0, y: 0, z: 0}
+                Duration: 0
+                Loop: 0
+                LoopType: 0
+            _finalStep: 1
+            _nextSteps: []
+  references:
+    version: 2
+    RefIds: []
