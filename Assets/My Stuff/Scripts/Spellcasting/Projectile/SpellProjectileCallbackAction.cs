@@ -7,20 +7,22 @@ namespace AgeOfEnlightenment.Spellcasting
 	[Serializable]
 	public abstract class SpellProjectileCallbackAction
 	{
-        public enum ProjectileCallbackType { Impact, Expire, Both }
+        [Flags] public enum ProjectileCallbackType { Impact = 1, Expire = 2, TriggerEnter = 4, TriggerStay = 8, TriggerExit = 16}
 
         [SerializeField] public ProjectileCallbackType _callbackType;
 
         public abstract void ProjectileCollide(SpellProjectile projectile, Collision collision);
 
         public abstract void ProjectileExpire(SpellProjectile projectile);
-	}
+
+        public abstract void ProjectileTriggerEnter(SpellProjectile projectile, Collider other);
+        public abstract void ProjectileTriggerStay(SpellProjectile projectile, Collider other);
+        public abstract void ProjectileTriggerExit(SpellProjectile projectile, Collider other);
+    }
 
     [Serializable]
     public class SpellProjectile_SpawnObject : SpellProjectileCallbackAction
     {
-        bool impactType => _callbackType != ProjectileCallbackType.Expire;
-
         [SerializeField] [AssetsOnly] GameObject Prefab;
         [SerializeField] float Size = 1;
         [ShowIf("impactType")][SerializeField] bool AlignToNormal;
@@ -36,7 +38,30 @@ namespace AgeOfEnlightenment.Spellcasting
 
         public override void ProjectileExpire(SpellProjectile projectile)
         {
-            GameObject.Instantiate(Prefab, projectile.transform.position, Quaternion.identity);
+            var spawned = GameObject.Instantiate(Prefab, projectile.transform.position, Quaternion.identity);
+
+            spawned.transform.localScale = Vector3.one * Size;
+        }
+
+        public override void ProjectileTriggerEnter(SpellProjectile projectile, Collider other)
+        {
+            var spawned = GameObject.Instantiate(Prefab, projectile.transform.position, Quaternion.identity);
+
+            spawned.transform.localScale = Vector3.one * Size;
+        }
+
+        public override void ProjectileTriggerStay(SpellProjectile projectile, Collider other)
+        {
+            var spawned = GameObject.Instantiate(Prefab, projectile.transform.position, Quaternion.identity);
+
+            spawned.transform.localScale = Vector3.one * Size;
+        }
+
+        public override void ProjectileTriggerExit(SpellProjectile projectile, Collider other)
+        {
+            var spawned = GameObject.Instantiate(Prefab, projectile.transform.position, Quaternion.identity);
+
+            spawned.transform.localScale = Vector3.one * Size;
         }
     }
 
@@ -56,6 +81,21 @@ namespace AgeOfEnlightenment.Spellcasting
         {
             SoundManagerSO.PlayClipAtPoint(Clip, projectile.transform.position, Volume, PitchRange, VolumeRange);
         }
+
+        public override void ProjectileTriggerEnter(SpellProjectile projectile, Collider other)
+        {
+            SoundManagerSO.PlayClipAtPoint(Clip, projectile.transform.position, Volume, PitchRange, VolumeRange);
+        }
+
+        public override void ProjectileTriggerExit(SpellProjectile projectile, Collider other)
+        {
+            SoundManagerSO.PlayClipAtPoint(Clip, projectile.transform.position, Volume, PitchRange, VolumeRange);
+        }
+
+        public override void ProjectileTriggerStay(SpellProjectile projectile, Collider other)
+        {
+            SoundManagerSO.PlayClipAtPoint(Clip, projectile.transform.position, Volume, PitchRange, VolumeRange);
+        }
     }
     [Serializable]
     public class SpellProjectile_AddForce : SpellProjectileCallbackAction
@@ -66,6 +106,21 @@ namespace AgeOfEnlightenment.Spellcasting
         }
 
         public override void ProjectileExpire(SpellProjectile projectile)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override void ProjectileTriggerEnter(SpellProjectile projectile, Collider other)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override void ProjectileTriggerExit(SpellProjectile projectile, Collider other)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override void ProjectileTriggerStay(SpellProjectile projectile, Collider other)
         {
             throw new NotImplementedException();
         }
@@ -86,18 +141,97 @@ namespace AgeOfEnlightenment.Spellcasting
         {
             Debug.LogError("What am I supposed to deal damage to? Expire callback doesn't work");
         }
+
+        public override void ProjectileTriggerEnter(SpellProjectile projectile, Collider other)
+        {
+            if (other.attachedRigidbody)
+            {
+                if (other.attachedRigidbody.TryGetComponent(out IDamageable targetDamageable))
+                {
+                    targetDamageable.ApplyDamage(Damage);
+                } 
+            }
+        }
+
+        public override void ProjectileTriggerExit(SpellProjectile projectile, Collider other)
+        {
+            if (other.attachedRigidbody)
+            {
+                if (other.attachedRigidbody.TryGetComponent(out IDamageable targetDamageable))
+                {
+                    targetDamageable.ApplyDamage(Damage);
+                }
+            }
+        }
+
+        public override void ProjectileTriggerStay(SpellProjectile projectile, Collider other)
+        {
+            if (other.attachedRigidbody)
+            {
+                if (other.attachedRigidbody.TryGetComponent(out IDamageable targetDamageable))
+                {
+                    targetDamageable.ApplyDamage(Damage);
+                }
+            }
+        }
     }
     [Serializable]
     public class SpellProjectile_DebugInfo : SpellProjectileCallbackAction
     {
         public override void ProjectileCollide(SpellProjectile projectile, Collision collision)
         {
-            Debug.Log($"The projectile of {projectile.gameObject.name} has collided and this method is being called");
+            Debug.Log($"The projectile of {projectile.gameObject.name} has collided with {collision.transform.gameObject.name}");
         }
 
         public override void ProjectileExpire(SpellProjectile projectile)
         {
             Debug.Log($"The projectile of {projectile.gameObject.name} has expired and this method is being called");
+        }
+
+        public override void ProjectileTriggerEnter(SpellProjectile projectile, Collider other)
+        {
+            Debug.Log($"The projectile of {projectile.gameObject.name} has TriggerEntered with {other.transform.gameObject.name}");
+
+        }
+
+        public override void ProjectileTriggerExit(SpellProjectile projectile, Collider other)
+        {
+            Debug.Log($"The projectile of {projectile.gameObject.name} is TriggerExiting with {other.transform.gameObject.name}");
+
+        }
+
+        public override void ProjectileTriggerStay(SpellProjectile projectile, Collider other)
+        {
+            Debug.Log($"The projectile of {projectile.gameObject.name} has TriggerStaying with {other.transform.gameObject.name}");
+
+        }
+    }
+    [Serializable]
+    public class SpellProjectile_DestroySelf : SpellProjectileCallbackAction
+    {
+        public override void ProjectileCollide(SpellProjectile projectile, Collision collision)
+        {
+            projectile.DestroyProjectile();
+        }
+
+        public override void ProjectileExpire(SpellProjectile projectile)
+        {
+            projectile.DestroyProjectile();
+        }
+
+        public override void ProjectileTriggerEnter(SpellProjectile projectile, Collider other)
+        {
+            projectile.DestroyProjectile();
+        }
+
+        public override void ProjectileTriggerExit(SpellProjectile projectile, Collider other)
+        {
+            projectile.DestroyProjectile();
+        }
+
+        public override void ProjectileTriggerStay(SpellProjectile projectile, Collider other)
+        {
+            projectile.DestroyProjectile();
         }
     }
 }

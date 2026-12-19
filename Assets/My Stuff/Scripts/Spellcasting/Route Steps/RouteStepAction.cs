@@ -15,7 +15,8 @@ namespace AgeOfEnlightenment.Spellcasting
         TweenObject,
         LaunchProjectileBurst,
         SpawnObject,
-        Affect_SummonedObject
+        Affect_SummonedObject,
+        Targetting
     }
 
 
@@ -60,6 +61,7 @@ namespace AgeOfEnlightenment.Spellcasting
             if (_type == RouteStepActionType.SpawnObject && _objectPrefab == null) return false;
             if (_type == RouteStepActionType.LaunchProjectile && _projectileSpeed <= 0f) return false;
             if (_type == RouteStepActionType.LaunchProjectile && _projectileLifetime <= 0f) return false;
+            if (_type == RouteStepActionType.Targetting && TargetAction == TargetAction.BeginActiveTargeting && TargetSettings.Type != TargetType.Point) return false;
 
             if(audioType && !_audioClip)
             {

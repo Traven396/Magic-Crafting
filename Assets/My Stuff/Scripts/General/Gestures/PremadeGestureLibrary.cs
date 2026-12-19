@@ -757,6 +757,23 @@ namespace FoxheadDev.GestureDetection
 
             return Tuple.Create($"Z Axis Flick", gesture);
         }
+        public static NamedCondition Swirl(PhysicsTracker tracker, SwirlDirection direction, int amount = 1)
+        {
+            Func<bool> gesture = null;
+            switch (direction)
+            {
+                case SwirlDirection.Clockwise:
+                    gesture = () => tracker.SwirlAngle > 360 * amount;
+                    break;
+                case SwirlDirection.Counter_Clockwise:
+                    gesture = () => tracker.SwirlAngle < -360 * amount;
+                    break;
+                case SwirlDirection.Either:
+                    gesture = () => Math.Abs(tracker.SwirlAngle) > 360 * amount;
+                    break;
+            }
+            return Tuple.Create($"Swirl {direction}", gesture);
+        }
         /// <summary>
         /// Checks if the hand palm direction vector is pointing the same direction as the viewspace up vector. Within a certain tolerance value
         /// </summary>
@@ -841,7 +858,8 @@ namespace FoxheadDev.GestureDetection
         Slash,
         Push,
         Flick,
-        Orientless
+        Orientless,
+        Swirl
     }
     public enum GestureVelocitySpace
     {
@@ -863,6 +881,12 @@ namespace FoxheadDev.GestureDetection
         X_Axis,
         Y_Axis,
         Z_Axis
+    }
+    public enum SwirlDirection
+    {
+        Clockwise,
+        Counter_Clockwise,
+        Either
     }
     public enum FlickDirection
     {

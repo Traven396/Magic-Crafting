@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2509191567174239573}
   - component: {fileID: 4842813907418023124}
   - component: {fileID: 4708713966223077713}
+  - component: {fileID: 579567984762396827}
   m_Layer: 0
   m_Name: Base_Floor
   m_TagString: Untagged
@@ -108,3 +109,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.5, y: 2.5000005, z: 0.05}
   m_Center: {x: 0, y: 0, z: 0.02}
+--- !u!114 &579567984762396827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5936179601914064912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c815aa277c8ea9c49a6d107806572f97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SurfaceAudio: {fileID: 11400000, guid: 0b67231b1d3f910448b3ba512bad2a87, type: 2}

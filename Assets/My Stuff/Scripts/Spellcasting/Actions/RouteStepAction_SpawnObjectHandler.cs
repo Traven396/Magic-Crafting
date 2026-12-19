@@ -14,7 +14,7 @@ namespace AgeOfEnlightenment.Spellcasting
 
             GameObject spawnedObject = SpellActionHelpers.SpawnObject(action);
 
-            Debug.DrawLine(spawnedObject.transform.position, objectSpawnLocation, Color.red, 10);
+            //Debug.DrawLine(spawnedObject.transform.position, objectSpawnLocation, Color.red, 10);
 
             spawnedObject.transform.position = objectSpawnLocation;
 

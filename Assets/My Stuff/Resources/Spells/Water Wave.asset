@@ -28,59 +28,7 @@ MonoBehaviour:
       _requiredCharge: 0
       RequiredButtonsToBeHeld: 00000000
       _timeoutSeconds: 0
-      _onStartedActions:
-      - name: LogMessage
-        _type: 5
-        _objectPrefab: {fileID: 0}
-        _runtimeKey: Preview
-        _secondRuntimeKey: Second Preview
-        _message: Outward motion
-        _audioClip: {fileID: 0}
-        _volume: 0
-        _loopAudio: 0
-        _loopAudioParentKey: 
-        _objectSpawnLocation: 0
-        _objectSpawnOffset: 0
-        _offsetAmount: 0
-        _groundedSpawn: 0
-        _groundLayers:
-          serializedVersion: 2
-          m_Bits: 0
-        _childOfSpawnpoint: 0
-        _spawnSize: 0
-        _spawnLayer: 0
-        _rotateTowardsSpawnPoint: 0
-        _shootDirection: 0
-        _projectileSpeed: 0
-        _projectileLifetime: 0
-        _targetedProjectile: 0
-        _targetSettings:
-          EntityFilter: 0
-          Method: 0
-          Source: 0
-          Direction: 0
-          Selection: 0
-          IgnoredLayers:
-            serializedVersion: 2
-            m_Bits: 0
-          CastDistance: 0
-          CastSize: 0
-        _projectileModifiers: []
-        _projectileCallbacks: []
-        _projectileCount: 0
-        _burstSpread: 0
-        _summonedObjectAction: 0
-        _summonedObjectLifetime: 0
-        _tweenSettings:
-          TweenKey: 
-          Value: 0
-          Action: 0
-          SeperateAxis: 0
-          ChangeValue: 0
-          ChangeVector: {x: 0, y: 0, z: 0}
-          Duration: 0
-          Loop: 0
-          LoopType: 0
+      _onStartedActions: []
       _onCompletionActions: []
       _finalStep: 0
       _nextSteps:
@@ -97,59 +45,7 @@ MonoBehaviour:
         _requiredCharge: 0
         RequiredButtonsToBeHeld: 00000000
         _timeoutSeconds: 0
-        _onStartedActions:
-        - name: LogMessage
-          _type: 5
-          _objectPrefab: {fileID: 0}
-          _runtimeKey: Preview
-          _secondRuntimeKey: Second Preview
-          _message: Motion inward completed
-          _audioClip: {fileID: 0}
-          _volume: 0
-          _loopAudio: 0
-          _loopAudioParentKey: 
-          _objectSpawnLocation: 0
-          _objectSpawnOffset: 0
-          _offsetAmount: 0
-          _groundedSpawn: 0
-          _groundLayers:
-            serializedVersion: 2
-            m_Bits: 0
-          _childOfSpawnpoint: 0
-          _spawnSize: 0
-          _spawnLayer: 0
-          _rotateTowardsSpawnPoint: 0
-          _shootDirection: 0
-          _projectileSpeed: 0
-          _projectileLifetime: 0
-          _targetedProjectile: 0
-          _targetSettings:
-            EntityFilter: 0
-            Method: 0
-            Source: 0
-            Direction: 0
-            Selection: 0
-            IgnoredLayers:
-              serializedVersion: 2
-              m_Bits: 0
-            CastDistance: 0
-            CastSize: 0
-          _projectileModifiers: []
-          _projectileCallbacks: []
-          _projectileCount: 0
-          _burstSpread: 0
-          _summonedObjectAction: 0
-          _summonedObjectLifetime: 0
-          _tweenSettings:
-            TweenKey: 
-            Value: 0
-            Action: 0
-            SeperateAxis: 0
-            ChangeValue: 0
-            ChangeVector: {x: 0, y: 0, z: 0}
-            Duration: 0
-            Loop: 0
-            LoopType: 0
+        _onStartedActions: []
         _onCompletionActions: []
         _finalStep: 0
         _nextSteps:
@@ -272,58 +168,6 @@ MonoBehaviour:
               Duration: 0.5
               Loop: 0
               LoopType: 0
-          - name: 
-            _type: 5
-            _objectPrefab: {fileID: 0}
-            _runtimeKey: Preview
-            _secondRuntimeKey: Second Preview
-            _message: WHY ISNT THIS FIRING
-            _audioClip: {fileID: 0}
-            _volume: 0
-            _loopAudio: 0
-            _loopAudioParentKey: 
-            _objectSpawnLocation: 0
-            _objectSpawnOffset: 0
-            _offsetAmount: 0
-            _groundedSpawn: 0
-            _groundLayers:
-              serializedVersion: 2
-              m_Bits: 0
-            _childOfSpawnpoint: 0
-            _spawnSize: 1
-            _spawnLayer: 0
-            _rotateTowardsSpawnPoint: 0
-            _shootDirection: 0
-            _projectileSpeed: 5
-            _projectileLifetime: 10
-            _targetedProjectile: 0
-            _targetSettings:
-              EntityFilter: 0
-              Method: 0
-              Source: 0
-              Direction: 0
-              Selection: 0
-              IgnoredLayers:
-                serializedVersion: 2
-                m_Bits: 0
-              CastDistance: 0
-              CastSize: 0
-            _projectileModifiers: []
-            _projectileCallbacks: []
-            _projectileCount: 0
-            _burstSpread: 0
-            _summonedObjectAction: 0
-            _summonedObjectLifetime: 0
-            _tweenSettings:
-              TweenKey: 
-              Value: 0
-              Action: 0
-              SeperateAxis: 0
-              ChangeValue: 0
-              ChangeVector: {x: 0, y: 0, z: 0}
-              Duration: 0
-              Loop: 0
-              LoopType: 0
           _onCompletionActions: []
           _finalStep: 0
           _nextSteps:
@@ -361,7 +205,7 @@ MonoBehaviour:
               _onCompletionActions:
               - name: 
                 _type: 7
-                _objectPrefab: {fileID: 1120250531953485468, guid: d73e5f2649dfd2940a7c14dd08edd912,
+                _objectPrefab: {fileID: 8178241113829180645, guid: d69d049ea0d4db14d9a62f5398412b9c,
                   type: 3}
                 _runtimeKey: Preview
                 _secondRuntimeKey: Wall
@@ -371,7 +215,7 @@ MonoBehaviour:
                 _loopAudio: 0
                 _loopAudioParentKey: 
                 _objectSpawnLocation: 3
-                _objectSpawnOffset: 4
+                _objectSpawnOffset: 0
                 _offsetAmount: 0.5
                 _groundedSpawn: 0
                 _groundLayers:
@@ -396,8 +240,11 @@ MonoBehaviour:
                     m_Bits: 0
                   CastDistance: 0
                   CastSize: 0
-                _projectileModifiers: []
-                _projectileCallbacks: []
+                _projectileModifiers:
+                - rid: 310793541519671541
+                - rid: 310793541519671544
+                _projectileCallbacks:
+                - rid: 310793541519671545
                 _projectileCount: 1
                 _burstSpread: 0
                 _summonedObjectAction: 0
@@ -537,4 +384,19 @@ MonoBehaviour:
             _nextSteps: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 310793541519671541
+      type: {class: StickToGroundModifier, ns: AgeOfEnlightenment.Spellcasting, asm: Assembly-CSharp}
+      data:
+        RaycastOffset: {x: 0, y: 0.1, z: 0}
+    - rid: 310793541519671544
+      type: {class: LookTowardsLaunchModifier, ns: AgeOfEnlightenment.Spellcasting,
+        asm: Assembly-CSharp}
+      data:
+        IgnoreY: 1
+    - rid: 310793541519671545
+      type: {class: SpellProjectile_DealDamage, ns: AgeOfEnlightenment.Spellcasting,
+        asm: Assembly-CSharp}
+      data:
+        _callbackType: 4
+        Damage: 8

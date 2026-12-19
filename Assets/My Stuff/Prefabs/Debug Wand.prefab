@@ -64,8 +64,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24b8c2435efff9f42a436c2b5b408774, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _trackedTransform: {fileID: 7675883849222138199}
-  _mainBodyTransform: {fileID: 0}
+  _wandTip: {fileID: 3626063209173884548}
+  _wandBase: {fileID: 3632642970399066920}
 --- !u!114 &7019474812289503928
 MonoBehaviour:
   m_ObjectHideFlags: 0

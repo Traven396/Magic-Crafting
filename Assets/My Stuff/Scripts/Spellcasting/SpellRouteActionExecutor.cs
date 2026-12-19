@@ -16,7 +16,7 @@ namespace AgeOfEnlightenment.Spellcasting
             {
                 new RouteStepAction_DestroyObjectHandler(),
                 new RouteStepAction_PlayAudioHandler(),
-                // new LaunchProjectileHandler(),
+                new RouteStepAction_TargetHandler(),
                 new RouteStepAction_LogMessageHandler(),
                 new RouteStepAction_TweenObjectHandler(),
                 new RouteStepAction_LaunchProjectileHandler(),

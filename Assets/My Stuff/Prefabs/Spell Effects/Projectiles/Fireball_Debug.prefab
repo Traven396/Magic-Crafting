@@ -48,6 +48,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39f07da2e122836408952d97ba7ca27a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  RigidbodyMotion: 1
+  TrailParent: {fileID: 0}
 --- !u!33 &502400912965170662
 MeshFilter:
   m_ObjectHideFlags: 0

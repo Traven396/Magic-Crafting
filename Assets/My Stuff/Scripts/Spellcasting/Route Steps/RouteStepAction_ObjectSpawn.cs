@@ -10,7 +10,8 @@ namespace AgeOfEnlightenment.Spellcasting
         Cast_Origin,
         Caster,
         Target,
-        Runtime_Object
+        Runtime_Object,
+        TargetVisual
     }
     public enum ObjectSpawnOffset
     {

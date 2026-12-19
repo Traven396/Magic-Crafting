@@ -33,7 +33,8 @@ namespace AgeOfEnlightenment.Spellcasting
         bool isFlick => _gestureType == GestureType.Flick;
         [SerializeField] GestureDirection _direction;
         [HideIf("isFlick")] [SerializeField] GestureVelocitySpace _velocitySpace;
-
+        [SerializeField] SwirlDirection _swirlDirection;
+        [SerializeField] [Min(1)] int _swirlAmount;
         [SerializeField] bool _overrideMinimumSpeed;
 
         [ShowIf("_overrideMinimumSpeed")]
@@ -46,12 +47,16 @@ namespace AgeOfEnlightenment.Spellcasting
         public bool OverrideSpeed => _overrideMinimumSpeed;
         public float MinimumSpeed => _minimumSpeed;
 
+        public SwirlDirection SwirlDirection => _swirlDirection;
+        public int SwirlAmount => _swirlAmount;
+
         public bool GestureMatches(GestureSpec other)
         {
             if (other == null) return false;
             if (_gestureType != other._gestureType) return false;
             //The flick gesture only needs to read in the Self space, so if we are setting it to flick we dont need to check the velocity space
             if (_gestureType != GestureType.Flick && _velocitySpace != other._velocitySpace) return false;
+            if(_gestureType == GestureType.Swirl && _swirlDirection != other._swirlDirection) return false;
             if (_direction != other._direction) return false;
             if (_overrideMinimumSpeed != other._overrideMinimumSpeed) return false;
             if (_overrideMinimumSpeed && !Mathf.Approximately(_minimumSpeed, other._minimumSpeed)) return false;
@@ -62,16 +67,19 @@ namespace AgeOfEnlightenment.Spellcasting
         public bool IsValid()
         {
             if (_overrideMinimumSpeed && _minimumSpeed <= 0f) return false;
+            if(_gestureType == GestureType.Swirl && _swirlAmount <= 0) return false;
 
             return true;
         }
 
         public string GetKey()
         {
-            if (_gestureType != GestureType.Flick)
-                return $"{_gestureType}|{_velocitySpace}|{_direction}|{_overrideMinimumSpeed}|{_minimumSpeed}";
-            else
+            if (_gestureType == GestureType.Flick)
                 return $"{_gestureType}|{_direction}|{_overrideMinimumSpeed}|{_minimumSpeed}";
+            else if (_gestureType == GestureType.Swirl)
+                return $"{_gestureType}|{_swirlDirection}|{_direction}|{_overrideMinimumSpeed}|{_minimumSpeed}";
+            else
+                return $"{_gestureType}|{_velocitySpace}|{_direction}|{_overrideMinimumSpeed}|{_minimumSpeed}";
         }
     }
 
@@ -99,51 +107,7 @@ namespace AgeOfEnlightenment.Spellcasting
 
     #region Targeting
 
-    public enum TargetMethod
-    {
-        Raycast,
-        SphereCast,
-        CapsuleCast,
-        BoxCast,
-        OverlapSphere,
-        OverlapBox,
-        OverlapCapsule
-    }
-    public enum TargetSelection
-    {
-        ClosestEntity,
-        FurthestEntity,
-        AllEntity,
-        Point
-    }
-    public enum TargetSource
-    {
-        Caster,
-        CastOrigin,
-        PlayerView
-    }
-
-    //At some point I will add target filters so that things can be more complex. Like "non-player" and it would be all others
-    //But for now we keep it simple
-
-    [Serializable]
-    public struct TargetingSettings
-    {
-        public EntityType EntityFilter;
-        public TargetMethod Method;
-        public TargetSource Source;
-        public SpellShootDirection Direction;
-        public TargetSelection Selection;
-        public LayerMask IgnoredLayers;
-        
-
-        bool sizedType => Method != TargetMethod.Raycast;
-        bool distanceType => Method != TargetMethod.OverlapSphere || Method != TargetMethod.OverlapCapsule || Method != TargetMethod.OverlapBox;
-        [Space(10)]
-        [ShowIf("distanceType")] public float CastDistance;
-        [ShowIf("sizedType")] public float CastSize;
-
-    }
+    
 
     #endregion
     

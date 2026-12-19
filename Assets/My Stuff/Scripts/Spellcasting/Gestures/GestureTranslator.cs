@@ -96,7 +96,8 @@ namespace AgeOfEnlightenment.Spellcasting
                             break;
                     }
                     break;
-
+                case GestureType.Swirl:
+                    return PremadeGestureLibrary.Swirl(tracker, gesture.SwirlDirection, gesture.SwirlAmount);
             }
 
             throw new ArgumentOutOfRangeException(nameof(gesture.Type));

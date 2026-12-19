@@ -1,9 +1,11 @@
 namespace AgeOfEnlightenment.Spellcasting
 {
     using UnityEngine;
+    using UnityEngine.Events;
 
     public class SpellSummonedObject : MonoBehaviour
     {
+        public UnityEvent ActivateObjectEvent;
         SpellcastingSession _ownerSession;
         float maxLifetime;
 
@@ -11,7 +13,7 @@ namespace AgeOfEnlightenment.Spellcasting
 
 
         bool timerActive = false;
-        public void Activate(SpellcastingSession owner, float lifetime)
+        public void Initialize(SpellcastingSession owner, float lifetime)
         {
             _ownerSession = owner;
 
@@ -19,6 +21,10 @@ namespace AgeOfEnlightenment.Spellcasting
             lifetimeTimer = lifetime;
 
             timerActive = true;
+        }
+        public void ActivateObject()
+        {
+            ActivateObjectEvent?.Invoke();
         }
         public void BeginCountdown()
         {

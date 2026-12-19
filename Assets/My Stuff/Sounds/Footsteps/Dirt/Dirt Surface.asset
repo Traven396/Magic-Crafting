@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4948aaba4a5793342be4ab03d060d77c, type: 3}
+  m_Name: Dirt Surface
+  m_EditorClassIdentifier: 
+  FootstepClips:
+  - {fileID: 8300000, guid: f578cc61e706b834f839be743f7a73be, type: 3}
+  - {fileID: 8300000, guid: 605001b14806370468e50bb10dae269f, type: 3}
+  - {fileID: 8300000, guid: 2e7cd19b95a06254cba5b14971face28, type: 3}
+  - {fileID: 8300000, guid: fdf2c97c3b52e894c855bd6cfd138298, type: 3}
+  - {fileID: 8300000, guid: d56c1d3c9340898459e036f6dc565869, type: 3}
+  - {fileID: 8300000, guid: 772b64a980ace4e49adbf9d71cfc3566, type: 3}
+  - {fileID: 8300000, guid: d2144f9aed9cd9c43afe4822393a4aa7, type: 3}
+  - {fileID: 8300000, guid: af769d11a1baefa40a4b2bd7f36e749d, type: 3}
+  - {fileID: 8300000, guid: c2d40b89834723240a8ef66d5162e32f, type: 3}
+  - {fileID: 8300000, guid: ecf28063b30c50c43bfb7528e92cc64b, type: 3}
+  VolumeRange: 0.05
+  PitchRange: 0.07

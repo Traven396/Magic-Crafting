@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Generic Leaves
+  m_Shader: {fileID: 4800000, guid: 09d66e9487204f14eb7ed69d985b5e22, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _CUSTOMWIND_ON
+  - _RECEIVE_SHADOWS_OFF
+  m_InvalidKeywords:
+  - _CUSTOMCOLORSTINTING_ON
+  - _RECEIVESHADOWS_OFF
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseTexture:
+        m_Texture: {fileID: 2800000, guid: 8916274ad49158241af52c452c672192, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _texcoord:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaCutoff: 0.5
+    - _CUSTOMCOLORSTINTING: 1
+    - _CUSTOMWIND: 1
+    - _EnvironmentReflections: 1
+    - _Gradient: 0.721
+    - _GradientPower: 8.01
+    - _LeavesThickness: 0.694
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    - _ReceiveShadows: 0
+    - _SNOWONOFF: 0
+    - _Smoothness: 0
+    - _SnowAmount: 1
+    - _SnowCoverage: 0.45
+    - _SnowGradient: 0.83
+    - _SpecularHighlights: 1
+    - _TRANSLUCENCYONOFF: 0
+    - _TransAmbient: 0.1
+    - _TransDirect: 0.9
+    - _TransNormal: 0.181
+    - _TransScattering: 12
+    - _TransShadow: 0.5
+    - _TransStrength: 50
+    - _WINDMASKONOFF: 0
+    - _WindDensity: 0.61
+    - _WindMovement: 0.3
+    - _WindStrength: 0.3
+    m_Colors:
+    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GroundColor: {r: 0.008688712, g: 0.19245279, b: 0.0025418194, a: 1}
+    - _TopColor: {r: 0.03253208, g: 0.26415098, b: 0, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

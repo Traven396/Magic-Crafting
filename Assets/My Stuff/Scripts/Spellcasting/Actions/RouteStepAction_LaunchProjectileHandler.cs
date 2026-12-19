@@ -1,6 +1,7 @@
 namespace AgeOfEnlightenment.Spellcasting
 {
 	using UnityEngine;
+    using static AgeOfEnlightenment.Spellcasting.SpellTargetManager;
 
     public class RouteStepAction_LaunchProjectileHandler : IRouteStepActionHandler
     {
@@ -14,11 +15,15 @@ namespace AgeOfEnlightenment.Spellcasting
                 return;
             }
 
-            Entity target = null;
+            SpellTarget target = new SpellTarget();
 
             if (action.TargetedProjectile)
             {
-                target = SpellTargetManager.GetTarget(action.TargetSettings, context);
+                if(context.TryGetRuntimeTarget(action.RuntimeKey, out SpellTarget[] targets))
+                {
+                    if (targets.Length > 0)
+                        target = targets[0];
+                }
             }
 
             for (int i = 0; i < action.ProjectileCount; i++)

@@ -1,0 +1,67 @@
+{
+    "version": 1,
+    "name": "My Own Actions",
+    "maps": [
+        {
+            "name": "FUCK",
+            "id": "a83e04be-777c-458b-b8d4-2c5ab8bab936",
+            "actions": [
+                {
+                    "name": "KYS",
+                    "type": "Button",
+                    "id": "2349b9e3-dec8-4183-b1a3-b572cd3404ce",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Button",
+                    "type": "Button",
+                    "id": "3a126cec-dc53-493d-abbf-7fc5ca3546ad",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "8169e3f6-d12b-476a-9f32-037b22500a5b",
+                    "path": "<XRController>{RightHand}/{SecondaryButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";New Control Scheme",
+                    "action": "KYS",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "372c2bef-cce5-424a-89f2-42aa32f45bb8",
+                    "path": "<XRController>{RightHand}/{MenuButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";New Control Scheme",
+                    "action": "Button",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": [
+        {
+            "name": "New Control Scheme",
+            "bindingGroup": "New Control Scheme",
+            "devices": [
+                {
+                    "devicePath": "<XRController>",
+                    "isOptional": false,
+                    "isOR": false
+                }
+            ]
+        }
+    ]
+}

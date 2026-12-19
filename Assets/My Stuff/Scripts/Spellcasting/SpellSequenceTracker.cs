@@ -81,7 +81,7 @@ namespace AgeOfEnlightenment.Spellcasting
                 currentStepCooldown -= Time.deltaTime;
 
             if (_currentAttempt == null) return;
-            if (_currentAttempt.HasTimedOut(currentTime))
+            if (_currentAttempt.HasTimedOut(currentTime) || !_currentAttempt.ActionContext.Valid)
             {
                 CancelCurrentAttempt();
                 return;
@@ -175,6 +175,9 @@ namespace AgeOfEnlightenment.Spellcasting
         {
             currentStepCooldown = step.Cooldown;
 
+            //_casterPhysicsTracker.ResetSwirl();
+            _casterPhysicsTracker.Reset(_casterPhysicsTracker.TrackedTransform.position, _casterPhysicsTracker.TrackedTransform.rotation, _casterPhysicsTracker.Velocity, _casterPhysicsTracker.AngularVelocity);
+
             if (step.FinalStep)
             {
                 FinalStepReached?.Invoke(_currentAttempt, step);
@@ -196,7 +199,7 @@ namespace AgeOfEnlightenment.Spellcasting
         {
             if (_currentAttempt == null) return;
 
-
+            _casterPhysicsTracker.Reset(_casterPhysicsTracker.TrackedTransform.position, _casterPhysicsTracker.TrackedTransform.rotation, _casterPhysicsTracker.Velocity, _casterPhysicsTracker.AngularVelocity);
 
             _currentAttempt.Cleanup();
 
@@ -238,6 +241,7 @@ namespace AgeOfEnlightenment.Spellcasting
         public void Cleanup()
         {
             ActionContext.DestroyAllRuntimeObjects();
+            ActionContext.ClearTargetVisual();
         }
         public void EnterFinalStep(RouteStep step, float currentTime)
         {
@@ -259,7 +263,6 @@ namespace AgeOfEnlightenment.Spellcasting
 
             return currentTime - TimeCurrentStepEnteredAt > CurrentStep.TimeoutSeconds;
         }
-
         public void Cancel()
         {
             ActionContext.DestroyAllRuntimeObjects();

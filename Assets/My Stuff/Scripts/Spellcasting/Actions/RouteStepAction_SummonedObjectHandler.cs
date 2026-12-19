@@ -2,8 +2,11 @@ namespace AgeOfEnlightenment.Spellcasting
 {
     using UnityEngine;
 
+    
     public class RouteStepAction_SummonedObjectHandler : IRouteStepActionHandler
     {
+        
+
         public RouteStepActionType Type => RouteStepActionType.Affect_SummonedObject;
 
         public void Execute(RouteStepAction action, SpellActionContext context)
@@ -22,7 +25,7 @@ namespace AgeOfEnlightenment.Spellcasting
 
                 if (!target)
                 {
-                    Debug.LogError("Target object does not have SpellSummonedObject");
+                    Debug.LogError("SpellTarget object does not have SpellSummonedObject");
                     return;
                 }
             }
@@ -35,8 +38,8 @@ namespace AgeOfEnlightenment.Spellcasting
 
             switch (action.SummonedObjectAction)
             {
-                case SummonedObjectAction.Activate:
-                    target.Activate(context.ParentSession, action.SummonedObjectLifetime);
+                case SummonedObjectAction.Initialize:
+                    target.Initialize(context.ParentSession, action.SummonedObjectLifetime);
                     break;
                 case SummonedObjectAction.Start_Timer:
                     target.BeginCountdown();
@@ -46,6 +49,9 @@ namespace AgeOfEnlightenment.Spellcasting
                     break;
                 case SummonedObjectAction.Reset_Timer:
                     target.ResetCountdown();
+                    break;
+                case SummonedObjectAction.Activate:
+                    target.ActivateObject();
                     break;
             }
         }

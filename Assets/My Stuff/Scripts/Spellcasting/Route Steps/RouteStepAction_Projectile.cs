@@ -15,7 +15,6 @@ namespace AgeOfEnlightenment.Spellcasting
         [ShowIf("projectileType")][SerializeField] float _projectileLifetime = 10f;
 
         [ShowIf("projectileType")][SerializeField] bool _targetedProjectile;
-        [ShowIf("_targetedProjectile")][SerializeField] TargetingSettings _targetSettings;
 
 
 
@@ -39,7 +38,6 @@ namespace AgeOfEnlightenment.Spellcasting
         public float ProjectileSpeed => _projectileSpeed;
         public float ProjectileLifetime => _projectileLifetime;
         public bool TargetedProjectile => _targetedProjectile;
-        public TargetingSettings TargetSettings => _targetSettings;
 
         public List<SpellProjectileBehaviourModifier> ProjectileModifiers => _projectileModifiers;
         public List<SpellProjectileCallbackAction> ProjectileCallbacks => _projectileCallbacks;

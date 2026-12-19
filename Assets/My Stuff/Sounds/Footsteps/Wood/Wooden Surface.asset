@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4948aaba4a5793342be4ab03d060d77c, type: 3}
+  m_Name: Wooden Surface
+  m_EditorClassIdentifier: 
+  FootstepClips:
+  - {fileID: 8300000, guid: aea1135cd281d9d4aaa81470a4c81e47, type: 3}
+  - {fileID: 8300000, guid: 2e1e95bbb1b5a7b4ead7319bca3b6c3a, type: 3}
+  - {fileID: 8300000, guid: 9261b0decaa8e0f4690a9c618f81adcb, type: 3}
+  - {fileID: 8300000, guid: 3222bddbba7fa4049930f2220db1d008, type: 3}
+  - {fileID: 8300000, guid: df54065fe96f4594bb10c45852e40bd4, type: 3}
+  - {fileID: 8300000, guid: daaf8415f5f39a848b3dafb8cc914a5e, type: 3}
+  - {fileID: 8300000, guid: 3f6743963f8572f42b02f70f1c381dd9, type: 3}
+  - {fileID: 8300000, guid: c9b46b935ea565746a1a916e0dd8bfee, type: 3}
+  - {fileID: 8300000, guid: 4c2fb7f70d8c47149a1622a8312b660a, type: 3}
+  - {fileID: 8300000, guid: 0627fd17544acb34a8080eb737307f77, type: 3}
+  VolumeRange: 0.05
+  PitchRange: 0.1

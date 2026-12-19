@@ -44,9 +44,19 @@ namespace AgeOfEnlightenment.Spellcasting
     [Serializable]
     public class LookTowardsLaunchModifier : SpellProjectileBehaviourModifier
     {
+        [SerializeField] bool IgnoreY;
         public override void Launch(SpellProjectile projectile)
         {
-            projectile.transform.forward = projectile.Rigidbody.linearVelocity.normalized;
+            if (IgnoreY)
+            {
+                Vector3 velocity = projectile.MovementDirection;
+                
+                velocity.y = 0;
+
+                projectile.transform.forward = velocity.normalized;
+            }
+            else
+                projectile.transform.forward = projectile.MovementDirection;
         }
 
         public override void Tick(SpellProjectile projectile, float deltaTime)
@@ -94,6 +104,24 @@ namespace AgeOfEnlightenment.Spellcasting
         public override void Tick(SpellProjectile projectile, float deltaTime)
         {
             Debug.Log("We are ticking");
+        }
+    }
+    [Serializable]
+    public class StickToGroundModifier : SpellProjectileBehaviourModifier
+    {
+        [SerializeField] Vector3 RaycastOffset;
+        public override void Launch(SpellProjectile projectile)
+        {
+        }
+        public override void Tick(SpellProjectile projectile, float deltaTime)
+        {
+            if (Physics.Raycast((projectile.transform.position + RaycastOffset), Vector3.down, out RaycastHit hit, Mathf.Infinity))
+            {
+                projectile.transform.position = new Vector3(projectile.transform.position.x, hit.point.y, projectile.transform.position.z);
+            }
+        }
+        public override void LateTick(SpellProjectile projectile, float deltaTime)
+        {
         }
     }
 }

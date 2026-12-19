@@ -82,6 +82,13 @@ namespace AgeOfEnlightenment.Spellcasting
                         Debug.LogError("There is no runtime object with that key. Geulp");
                     }
                     break;
+                case ObjectSpawnLocation.TargetVisual:
+                    if(context.TargetIndicator != null)
+                    {
+                        spawnLocation = context.TargetIndicator.transform.position;
+                        offsetObject = context.TargetIndicator.transform;
+                    }
+                    break;
             }
             //Spawn offset
             switch (action.ObjectSpawnOffset)
@@ -120,41 +127,11 @@ namespace AgeOfEnlightenment.Spellcasting
                 }
                 else
                 {
-                    Debug.LogError("So we didn't actually hit any sort of ground, so the spawn location did not move down. Whoops");
+                    Debug.LogError("So we didn't actually castHit any sort of ground, so the spawn location did not move down. Whoops");
                 }
             }
 
             return spawnLocation;
-        }
-
-        public static void LaunchProjectile(RouteStepAction action, SpellActionContext context)
-        {
-            if (context.ParentSession == null)
-            {
-                Debug.LogError("LaunchProjectile can only run after a SpellcastingSession has started.");
-                return;
-            }
-
-            if (!context.TryGetRuntimeObject(action.RuntimeKey, out GameObject projectileObject))
-            {
-                Debug.LogError($"No runtime object exists with key {action.RuntimeKey}.");
-                return;
-            }
-
-            if (!projectileObject.TryGetComponent(out SpellProjectile projectile))
-            {
-                Debug.LogError($"Runtime object {action.RuntimeKey} has no SpellProjectile.");
-                return;
-            }
-
-            Vector3 direction = GetShootDirection(action.ShootDirection, context.CastOrigin, context.CasterPhysicsTracker);
-            Entity target = null;
-            if (action.TargetedProjectile)
-            {
-                target = SpellTargetManager.GetTarget(action.TargetSettings, context);
-            }
-
-            context.ParentSession.LaunchProjectile(projectile, direction, action.ProjectileSpeed, action.ProjectileLifetime, action.ProjectileModifiers, action.ProjectileCallbacks, target);
         }
 
     }

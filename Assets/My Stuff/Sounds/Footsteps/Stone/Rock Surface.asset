@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4948aaba4a5793342be4ab03d060d77c, type: 3}
+  m_Name: Rock Surface
+  m_EditorClassIdentifier: 
+  FootstepClips:
+  - {fileID: 8300000, guid: 9b480dbab7133234586e3c2d37ecaffc, type: 3}
+  - {fileID: 8300000, guid: 78c99a42c3a25b6448a43075848a1f3d, type: 3}
+  - {fileID: 8300000, guid: c2a51cbf53ed8fa4a89634c503534647, type: 3}
+  - {fileID: 8300000, guid: fe91eef1bbbec694096f33ced4282692, type: 3}
+  - {fileID: 8300000, guid: 2d68c2bec2d81534784a0fea931f9471, type: 3}
+  - {fileID: 8300000, guid: d278247915d71d442a0a3bd96af5e281, type: 3}
+  - {fileID: 8300000, guid: ee59b6d5d5b5f1448b700e2f04d5f8f8, type: 3}
+  - {fileID: 8300000, guid: fc96223e64241b5409f5dce5122ebcd1, type: 3}
+  - {fileID: 8300000, guid: 957026946c2307248bb76c167b4fa12c, type: 3}
+  VolumeRange: 0.05
+  PitchRange: 0.06

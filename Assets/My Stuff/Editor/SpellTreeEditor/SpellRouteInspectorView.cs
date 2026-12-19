@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using AgeOfEnlightenment.Spellcasting;
 using UnityEditor;
 using UnityEditor.UIElements;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 /// <summary>
@@ -114,6 +116,7 @@ public class SpellRouteInspectorView : VisualElement
     private int inspectionVersion;
     private bool suppressBindingCallbacks;
     private bool inspectorRefreshQueued;
+    private static readonly Dictionary<string, List<Type>> AssignableTypesByFieldTypename = new();
 
     public event Action NodeChanged;
 
@@ -232,7 +235,7 @@ public class SpellRouteInspectorView : VisualElement
 
             //Object Spawn
             AddActionProperty(actionFoldout, action, "_objectSpawnLocation", "Spawn Location", true);
-            AddActionProperty(actionFoldout, action, "_secondRuntimeKey", "Target Object Key");
+            AddActionProperty(actionFoldout, action, "_secondRuntimeKey", "SpellTarget Object Key");
             AddActionProperty(actionFoldout, action, "_objectSpawnOffset", "Spawn Offset", true);
             AddActionProperty(actionFoldout, action, "_offsetAmount", "Offset Amount");
             AddActionProperty(actionFoldout, action, "_groundedSpawn", "Grounded Spawn", true);
@@ -255,7 +258,7 @@ public class SpellRouteInspectorView : VisualElement
             AddActionProperty(actionFoldout, action, "_projectileSpeed", "Projectile Speed");
             AddActionProperty(actionFoldout, action, "_projectileLifetime", "Projectile Lifetime");
             AddActionProperty(actionFoldout, action, "_targetedProjectile", "Targeted Projectile", true);
-            AddActionProperty(actionFoldout, action, "_targetSettings", "Target Settings");
+            AddActionProperty(actionFoldout, action, "_targetSettings", "SpellTarget Settings");
             AddActionProperty(actionFoldout, action, "_projectileModifiers", "Projectile Modifiers");
             AddActionProperty(actionFoldout, action, "_projectileCallbacks", "Projectile Callbacks");
             AddActionProperty(actionFoldout, action, "_projectileCount", "Projectile Count", true);
@@ -303,7 +306,221 @@ public class SpellRouteInspectorView : VisualElement
             return;
         }
 
-        AddProperty(container, action.FindPropertyRelative(propertyName), label, refreshOnChange);
+        SerializedProperty property = action.FindPropertyRelative(propertyName);
+        if (propertyName is "_projectileModifiers" or "_projectileCallbacks")
+        {
+            AddSerializeReferenceList(container, property, label);
+            return;
+        }
+
+        AddProperty(container, property, label, refreshOnChange);
+    }
+
+    private void AddSerializeReferenceList(VisualElement container, SerializedProperty listProperty, string label)
+    {
+        if (listProperty == null)
+        {
+            return;
+        }
+
+        AddSectionLabel(container, label);
+
+        string listPath = listProperty.propertyPath;
+        for (int i = 0; i < listProperty.arraySize; i++)
+        {
+            int elementIndex = i;
+            SerializedProperty element = listProperty.GetArrayElementAtIndex(i);
+            VisualElement item = new VisualElement();
+            item.style.marginTop = 4;
+            item.style.marginBottom = 2;
+            item.style.paddingLeft = 6;
+            item.style.paddingRight = 6;
+            item.style.paddingTop = 4;
+            item.style.paddingBottom = 4;
+            item.style.backgroundColor = new Color(0f, 0f, 0f, 0.12f);
+            container.Add(item);
+
+            item.Add(CreateManagedReferenceTypeDropdown(element, $"{elementIndex + 1}. Type"));
+            AddManagedReferenceFields(item, element);
+
+            Button remove = new Button(() => RemoveManagedReferenceElement(listPath, elementIndex))
+            {
+                text = "Remove",
+            };
+            remove.style.marginTop = 4;
+            item.Add(remove);
+        }
+
+        Button add = new Button(() => AddManagedReferenceElement(listPath))
+        {
+            text = $"+ Add {label.TrimEnd('s')}",
+        };
+        add.style.marginTop = 4;
+        container.Add(add);
+    }
+
+    private DropdownField CreateManagedReferenceTypeDropdown(SerializedProperty element, string label)
+    {
+        List<Type> types = GetAssignableManagedReferenceTypes(element);
+        List<string> choices = new List<string> { "(Null)" };
+        choices.AddRange(types.Select(GetManagedReferenceTypeLabel));
+
+        Type currentType = GetTypeFromManagedReferenceTypename(element.managedReferenceFullTypename);
+        string currentChoice = currentType == null ? "(Null)" : GetManagedReferenceTypeLabel(currentType);
+        if (!choices.Contains(currentChoice))
+        {
+            choices.Insert(1, currentChoice);
+        }
+
+        int currentIndex = Mathf.Max(0, choices.IndexOf(currentChoice));
+        string elementPath = element.propertyPath;
+        DropdownField dropdown = new DropdownField(label, choices, currentIndex);
+        dropdown.RegisterValueChangedCallback(evt =>
+        {
+            if (suppressBindingCallbacks || evt.newValue == currentChoice)
+            {
+                return;
+            }
+
+            serializer.ApplyModifiedProperties();
+            SerializedProperty refreshedElement = serializer.SerializedObject.FindProperty(elementPath);
+            if (refreshedElement == null)
+            {
+                return;
+            }
+
+            if (evt.newValue == "(Null)")
+            {
+                refreshedElement.managedReferenceValue = null;
+            }
+            else
+            {
+                Type selectedType = types.FirstOrDefault(type => GetManagedReferenceTypeLabel(type) == evt.newValue);
+                if (selectedType == null)
+                {
+                    return;
+                }
+
+                refreshedElement.managedReferenceValue = Activator.CreateInstance(selectedType);
+            }
+
+            serializer.ApplyModifiedProperties();
+            QueueInspectorRefresh();
+        });
+        return dropdown;
+    }
+
+    private void AddManagedReferenceFields(VisualElement container, SerializedProperty element)
+    {
+        if (string.IsNullOrEmpty(element.managedReferenceFullTypename))
+        {
+            return;
+        }
+
+        SerializedProperty iterator = element.Copy();
+        SerializedProperty end = iterator.GetEndProperty();
+        bool enterChildren = true;
+        while (iterator.NextVisible(enterChildren) && !SerializedProperty.EqualContents(iterator, end))
+        {
+            enterChildren = false;
+
+            AddProperty(container, iterator.Copy(), iterator.displayName, iterator.name == "_callbackType");
+        }
+    }
+
+    private void AddManagedReferenceElement(string listPath)
+    {
+        serializer.ApplyModifiedProperties();
+        SerializedProperty listProperty = serializer.SerializedObject.FindProperty(listPath);
+        if (listProperty == null)
+        {
+            return;
+        }
+
+        listProperty.arraySize++;
+        SerializedProperty element = listProperty.GetArrayElementAtIndex(listProperty.arraySize - 1);
+        element.managedReferenceValue = null;
+        serializer.ApplyModifiedProperties();
+        QueueInspectorRefresh();
+    }
+
+    private void RemoveManagedReferenceElement(string listPath, int index)
+    {
+        serializer.ApplyModifiedProperties();
+        SerializedProperty listProperty = serializer.SerializedObject.FindProperty(listPath);
+        if (listProperty == null || index < 0 || index >= listProperty.arraySize)
+        {
+            return;
+        }
+
+        listProperty.GetArrayElementAtIndex(index).managedReferenceValue = null;
+        listProperty.DeleteArrayElementAtIndex(index);
+        serializer.ApplyModifiedProperties();
+        QueueInspectorRefresh();
+    }
+
+    private static List<Type> GetAssignableManagedReferenceTypes(SerializedProperty element)
+    {
+        string fieldTypename = element.managedReferenceFieldTypename;
+        if (AssignableTypesByFieldTypename.TryGetValue(fieldTypename, out List<Type> cached))
+        {
+            return cached;
+        }
+
+        Type baseType = GetTypeFromManagedReferenceTypename(fieldTypename);
+        List<Type> types = new List<Type>();
+        if (baseType != null)
+        {
+            types.AddRange(TypeCache.GetTypesDerivedFrom(baseType)
+                .Where(type => !type.IsAbstract && !type.IsGenericType && type.GetConstructor(Type.EmptyTypes) != null)
+                .OrderBy(type => type.Name));
+        }
+
+        AssignableTypesByFieldTypename[fieldTypename] = types;
+        return types;
+    }
+
+    private static Type GetTypeFromManagedReferenceTypename(string typeName)
+    {
+        if (string.IsNullOrEmpty(typeName))
+        {
+            return null;
+        }
+
+        int splitIndex = typeName.IndexOf(' ');
+        if (splitIndex < 0)
+        {
+            return null;
+        }
+
+        string assemblyName = typeName.Substring(0, splitIndex);
+        string className = typeName.Substring(splitIndex + 1);
+        Type type = Type.GetType($"{className}, {assemblyName}");
+        if (type != null)
+        {
+            return type;
+        }
+
+        foreach (System.Reflection.Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            if (assembly.GetName().Name != assemblyName)
+            {
+                continue;
+            }
+
+            type = assembly.GetType(className);
+            if (type != null)
+            {
+                return type;
+            }
+        }
+
+        return null;
+    }
+
+    private static string GetManagedReferenceTypeLabel(Type type)
+    {
+        return ObjectNames.NicifyVariableName(type.Name);
     }
 
     private void AddProperty(VisualElement container, SerializedProperty property, string label, bool refreshOnChange = false)
@@ -390,8 +607,6 @@ public class SpellRouteInspectorView : VisualElement
             case RouteStepActionType.PlayAudio:
                 if (PlayAudioProperties.Contains(propertyName))
                 {
-                    
-
                     return true;
                 }
 
@@ -402,7 +617,6 @@ public class SpellRouteInspectorView : VisualElement
             case RouteStepActionType.LogMessage:
                 if (LogMessageProperties.Contains(propertyName))
                 {
-
                     return true;
                 }
                 break;

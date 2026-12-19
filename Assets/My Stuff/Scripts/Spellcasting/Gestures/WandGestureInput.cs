@@ -3,6 +3,7 @@ namespace AgeOfEnlightenment.Spellcasting
     using System;
     using System.Collections.Generic;
     using FoxheadDev.GestureDetection;
+    using Unity.XR.CoreUtils;
     using UnityEngine;
     using UnityEngine.XR.Interaction.Toolkit;
     using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -23,9 +24,10 @@ namespace AgeOfEnlightenment.Spellcasting
             }
         }
 
-        [SerializeField] private Transform _trackedTransform;
-        [SerializeField] private Transform _mainBodyTransform;
+        [SerializeField] private Transform _wandTip;
+        [SerializeField] private Transform _wandBase;
 
+        Transform PlayerBody;
         XRGrabInteractable _interactable;
 
         private readonly Dictionary<string, GestureProbe> _gestureProbes = new Dictionary<string, GestureProbe>();
@@ -36,17 +38,22 @@ namespace AgeOfEnlightenment.Spellcasting
         private void Awake()
         {
             _interactable = GetComponent<XRGrabInteractable>();
+            PlayerBody = FindFirstObjectByType<XROrigin>().transform;
 
             EnsurePhysicsTracker();
         }
         private void OnEnable()
         {
             _interactable.selectEntered.AddListener(WandGrabbed);
+            _interactable.selectExited.AddListener(WandDropped);
+
             GestureRecognized += DebugGesture;
         }
         private void OnDisable()
         {
             _interactable.selectEntered.RemoveListener(WandGrabbed);
+            _interactable.selectExited.RemoveListener(WandDropped);
+
             GestureRecognized -= DebugGesture;
         }
 
@@ -62,8 +69,13 @@ namespace AgeOfEnlightenment.Spellcasting
                 //The tracker is left handed
                 _physicsTracker.LeftHanded = true;
             }
-        }
 
+            _physicsTracker.SetMainBody(PlayerBody);
+        }
+        public void WandDropped(SelectExitEventArgs args)
+        {
+            _physicsTracker.SetMainBody(null);
+        }
 
         public PhysicsTracker GetTracker()
         {
@@ -80,7 +92,8 @@ namespace AgeOfEnlightenment.Spellcasting
         {
             if (_physicsTracker == null) return;
 
-            _physicsTracker.Update(_trackedTransform.position, _trackedTransform.rotation, Time.deltaTime);
+            _physicsTracker.Update(Time.deltaTime);
+
 
             foreach (GestureProbe gestureProbe in _gestureProbes.Values)
             {
@@ -120,11 +133,11 @@ namespace AgeOfEnlightenment.Spellcasting
         {
             if (_physicsTracker != null) return true;
 
-            if (_trackedTransform == null) _trackedTransform = transform;
-            if (_mainBodyTransform == null) _mainBodyTransform = transform.root;
-            if (_trackedTransform == null || _mainBodyTransform == null) return false;
+            if (_wandTip == null) _wandTip = transform;
+            if (_wandTip == null) return false;
 
-            _physicsTracker = new PhysicsTracker(_trackedTransform, _mainBodyTransform);
+            _physicsTracker = new PhysicsTracker(_wandTip);
+            _physicsTracker.SetSwirlBase(_wandBase);
 
             return true;
         }

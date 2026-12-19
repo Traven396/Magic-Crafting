@@ -48,7 +48,7 @@ namespace AgeOfEnlightenment.Spellcasting
             {
                 foreach (SpellProjectileCallbackAction call in callback)
                 {
-                    if (call._callbackType == SpellProjectileCallbackAction.ProjectileCallbackType.Impact || call._callbackType == SpellProjectileCallbackAction.ProjectileCallbackType.Both)
+                    if (call._callbackType.HasFlag(SpellProjectileCallbackAction.ProjectileCallbackType.Impact))
                     {
                         call.ProjectileCollide(projectile, collision);
                     }
@@ -63,7 +63,7 @@ namespace AgeOfEnlightenment.Spellcasting
             {
                 foreach (SpellProjectileCallbackAction call in callback)
                 {
-                    if(call._callbackType == SpellProjectileCallbackAction.ProjectileCallbackType.Expire || call._callbackType == SpellProjectileCallbackAction.ProjectileCallbackType.Both)
+                    if(call._callbackType.HasFlag(SpellProjectileCallbackAction.ProjectileCallbackType.Expire))
                     {
                         call.ProjectileExpire(projectile);
                     }
@@ -72,7 +72,45 @@ namespace AgeOfEnlightenment.Spellcasting
 
             CompleteProjectle(projectile);
         }
-
+        public void Notify_ProjectileTriggerEnter(SpellProjectile projectile, Collider other)
+        {
+            if (_callbacks.TryGetValue(projectile, out List<SpellProjectileCallbackAction> callback))
+            {
+                foreach (SpellProjectileCallbackAction call in callback)
+                {
+                    if (call._callbackType.HasFlag(SpellProjectileCallbackAction.ProjectileCallbackType.TriggerEnter))
+                    {
+                        call.ProjectileTriggerEnter(projectile, other);
+                    }
+                }
+            }
+        }
+        public void Notify_ProjectileTriggerStay(SpellProjectile projectile, Collider other)
+        {
+            if (_callbacks.TryGetValue(projectile, out List<SpellProjectileCallbackAction> callback))
+            {
+                foreach (SpellProjectileCallbackAction call in callback)
+                {
+                    if (call._callbackType.HasFlag(SpellProjectileCallbackAction.ProjectileCallbackType.TriggerStay))
+                    {
+                        call.ProjectileTriggerStay(projectile, other);
+                    }
+                }
+            }
+        }
+        public void Notify_ProjectileTriggerExit(SpellProjectile projectile, Collider other)
+        {
+            if (_callbacks.TryGetValue(projectile, out List<SpellProjectileCallbackAction> callback))
+            {
+                foreach (SpellProjectileCallbackAction call in callback)
+                {
+                    if (call._callbackType.HasFlag(SpellProjectileCallbackAction.ProjectileCallbackType.TriggerExit))
+                    {
+                        call.ProjectileTriggerExit(projectile, other);
+                    }
+                }
+            }
+        }
         void CompleteProjectle(SpellProjectile projectile)
         {
             if(_activeProjectiles.Contains(projectile))
@@ -90,7 +128,7 @@ namespace AgeOfEnlightenment.Spellcasting
 
         }
 
-        public void LaunchProjectile(SpellProjectile projectile, Vector3 direction, float speed, float lifetime, List<SpellProjectileBehaviourModifier> modifiers, List<SpellProjectileCallbackAction> callbacks, Entity target = null)
+        public void LaunchProjectile(SpellProjectile projectile, Vector3 direction, float speed, float lifetime, List<SpellProjectileBehaviourModifier> modifiers, List<SpellProjectileCallbackAction> callbacks, SpellTarget target = new SpellTarget())
         {
             _activeProjectiles.Add(projectile);
 
@@ -106,12 +144,15 @@ namespace AgeOfEnlightenment.Spellcasting
     //This is seperate because at this point we might not even have a finished spell, so a SpellcastingSession isnt possible
     public class SpellActionContext
     {
+        public bool Valid { get; private set; } = true;
         private Dictionary<string, GameObject> _runtimeObjects = new();
         private Dictionary<string, Tweener> _runtimeTweens = new();
+        private Dictionary<string, SpellTarget[]> _runtimeTargets = new();
 
         public Transform CastOrigin { get; private set; }
         public PhysicsTracker CasterPhysicsTracker { get; private set; }
         public SpellcastingSession ParentSession { get; private set; }
+        public TargetIndicatorVisual TargetIndicator { get; private set; }
 
         public SpellActionContext(Transform castOrigin, PhysicsTracker tracker)
         {
@@ -201,6 +242,45 @@ namespace AgeOfEnlightenment.Spellcasting
             }
 
             _runtimeTweens.Remove(key);
+        }
+
+        public void StartTargetVisual(TargetIndicatorVisual visualPrefab, TargetingSettings settings)
+        {
+            if (TargetIndicator != null) return;
+            TargetIndicator = GameObject.Instantiate(visualPrefab);
+
+            TargetIndicator.Setup(settings, CastOrigin);
+        }
+        public void ConfirmTargetVisual()
+        {
+            if (!TargetIndicator) return;
+
+            TargetIndicator.PauseMotion();
+
+            if (!TargetIndicator)
+            {
+                //Technically we would want to check if its in a valid location. But since it destroys itself if its not there really isnt a reason to
+                Valid = false;
+            }
+        }
+        public void ClearTargetVisual()
+        {
+            if (TargetIndicator)
+            {
+                GameObject.Destroy(TargetIndicator.gameObject);
+                TargetIndicator = null;
+            }
+        }
+        public void SetRuntimeTarget(string key, SpellTarget[] targets)
+        {
+            if (!String.IsNullOrEmpty(key))
+            {
+                _runtimeTargets[key] = targets;
+            }
+        }
+        public bool TryGetRuntimeTarget(string key, out SpellTarget[] targets)
+        {
+            return _runtimeTargets.TryGetValue(key, out targets);
         }
     }
 }
